@@ -149,7 +149,8 @@ export const seed: Database = {
     {
       id: "faq-3",
       question: "¿Qué medios de pago aceptan?",
-      answer: "Transferencia bancaria, Nequi y Daviplata. Te enviamos los datos por WhatsApp al confirmar tu pedido.",
+      answer:
+        "Nequi, transferencia bancaria y efectivo contraentrega. Te enviamos los datos por WhatsApp al confirmar tu pedido.",
       order: 3,
     },
     {
