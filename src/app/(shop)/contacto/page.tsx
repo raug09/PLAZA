@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AtSign, MapPin, MessageCircle } from "lucide-react";
 import { getSettings } from "@/lib/queries";
-import { waLink } from "@/lib/whatsapp";
+import { WA_MESSAGES, waLink } from "@/lib/whatsapp";
 import { ContactForm } from "./contact-form";
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default async function ContactPage() {
   const s = await getSettings();
   const cards = [
-    { icon: MessageCircle, label: "WhatsApp", value: "Escríbenos", href: waLink(s.whatsapp, "¡Hola PLAZA! 🐊"), color: "bg-yellow text-ink" },
+    { icon: MessageCircle, label: "WhatsApp", value: "Escríbenos", href: waLink(s.whatsapp, WA_MESSAGES.hello), color: "bg-yellow text-ink" },
     { icon: AtSign, label: "Instagram", value: "@somos.plaza", href: s.instagram, color: "bg-pink text-ink" },
     { icon: MapPin, label: "Taller", value: s.location, color: "bg-violet text-white" },
   ];
@@ -20,7 +20,8 @@ export default async function ContactPage() {
     <div className="container-plaza pt-10">
       <h1 className="font-display text-7xl leading-none uppercase md:text-8xl">Hablemos</h1>
       <p className="mt-4 max-w-xl text-sm text-muted">
-        ¿Una pieza personalizada, un regalo o una colaboración? Déjanos tu mensaje o escríbenos directo.
+        ¿Una pieza personalizada? Escríbenos por WhatsApp con tu idea y fotos de referencia. Para colaboraciones u
+        otras consultas, déjanos tu mensaje aquí.
       </p>
       <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.4fr]">
         <div className="grid gap-4">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Plus } from "lucide-react";
 import { getFaqs, getSettings } from "@/lib/queries";
-import { waLink } from "@/lib/whatsapp";
+import { WA_MESSAGES, waLink } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Preguntas frecuentes",
@@ -17,7 +17,7 @@ export default async function FaqPage() {
           Preguntas <span className="text-cyan">frecuentes</span>
         </h1>
         <p className="mt-6 max-w-sm text-sm text-muted">¿No encuentras tu respuesta? Escríbenos y te ayudamos.</p>
-        <a href={waLink(settings.whatsapp, "¡Hola PLAZA! Tengo una pregunta.")} target="_blank" rel="noreferrer" className="btn-primary mt-6">
+        <a href={waLink(settings.whatsapp, WA_MESSAGES.question)} target="_blank" rel="noreferrer" className="btn-primary mt-6">
           Preguntar por WhatsApp
         </a>
       </div>

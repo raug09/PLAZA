@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Category, Settings } from "@/lib/types";
-import { waLink } from "@/lib/whatsapp";
+import { WA_MESSAGES, waLink } from "@/lib/whatsapp";
+import { HideOn } from "./route-visibility";
 import { NewsletterForm } from "../newsletter-form";
 
 export function Footer({ settings, categories }: { settings: Settings; categories: Category[] }) {
@@ -29,25 +30,27 @@ export function Footer({ settings, categories }: { settings: Settings; categorie
       links: [
         { href: settings.instagram, label: "Instagram", external: true },
         { href: settings.tiktok, label: "TikTok", external: true },
-        { href: waLink(settings.whatsapp), label: "WhatsApp", external: true },
+        { href: waLink(settings.whatsapp, WA_MESSAGES.hello), label: "WhatsApp", external: true },
       ],
     },
   ];
 
   return (
     <footer className="mt-24">
-      {/* Comunidad */}
+      {/* Comunidad (oculta en el carrito: nada compite con el cierre) */}
+      <HideOn routes="checkout">
       <section className="container-plaza">
         <div className="grid items-center gap-6 rounded-3xl border border-line bg-ink-2 p-6 md:grid-cols-[1.2fr_1fr_1.3fr] md:p-10">
           <h2 className="font-display text-4xl leading-none md:text-5xl">
             Únete a la <span className="text-pink">comunidad</span> PLAZA
           </h2>
-          <p className="text-xs leading-relaxed font-semibold tracking-[0.15em] text-muted uppercase">
-            Lanzamientos, piezas únicas y talleres primero para ti.
+          <p className="text-sm leading-relaxed text-muted">
+            Lanzamientos, piezas únicas y talleres, primero para ti.
           </p>
           <NewsletterForm />
         </div>
       </section>
+      </HideOn>
 
       <div className="container-plaza mt-16 grid gap-12 border-t border-line pt-12 pb-8 lg:grid-cols-[1fr_2fr_1.2fr]">
         <div className="space-y-4">
@@ -86,14 +89,15 @@ export function Footer({ settings, categories }: { settings: Settings; categorie
             </div>
           ))}
         </div>
+        <HideOn routes="checkout">
         <a
-          href={waLink(settings.whatsapp, "¡Hola PLAZA! 🐊")}
+          href={waLink(settings.whatsapp, WA_MESSAGES.custom)}
           target="_blank"
           rel="noreferrer"
           className="group grain relative flex min-h-40 flex-col justify-between overflow-hidden rounded-3xl bg-yellow p-6 text-ink"
         >
-          <span className="text-xs font-bold tracking-[0.2em] uppercase">¿Una idea a medida?</span>
-          <span className="font-display text-4xl leading-none">Escríbenos por WhatsApp</span>
+          <span className="pr-10 font-display text-4xl leading-none">Pide tu personalizado</span>
+          <span className="relative max-w-[80%] text-sm">Cuéntanos tu idea por WhatsApp y envíanos fotos de referencia.</span>
           <ArrowUpRight className="absolute top-5 right-5 size-8 transition group-hover:rotate-45" />
           <Image
             src="/brand/croc.png"
@@ -103,8 +107,9 @@ export function Footer({ settings, categories }: { settings: Settings; categorie
             className="absolute -right-6 -bottom-4 w-36 opacity-25 brightness-0"
           />
         </a>
+        </HideOn>
       </div>
-      <div className="container-plaza flex flex-col gap-2 border-t border-line py-6 text-[11px] tracking-[0.2em] text-muted uppercase sm:flex-row sm:justify-between">
+      <div className="container-plaza flex flex-col gap-2 border-t border-line pt-6 pb-24 md:pb-6 text-[11px] tracking-[0.2em] text-muted uppercase sm:flex-row sm:justify-between">
         <span>© {year} PLAZA · Esencia artesanal</span>
         <span>Hecho a mano en {settings.location}</span>
       </div>

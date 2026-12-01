@@ -30,3 +30,11 @@ export function buildOrderMessage(o: {
   ];
   return lines.filter((l, i, arr) => l !== "" || arr[i - 1] !== "").join("\n").trim();
 }
+
+/** Mensajes prellenados: un solo texto por intención en todo el sitio. */
+export const WA_MESSAGES = {
+  hello: "¡Hola PLAZA! 🐊",
+  custom: "¡Hola PLAZA! 🐊 Quiero un personalizado: ",
+  question: "¡Hola PLAZA! Tengo una pregunta.",
+  product: (name: string) => `¡Hola PLAZA! Tengo una pregunta sobre "${name}".`,
+} as const;

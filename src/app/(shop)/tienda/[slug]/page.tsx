@@ -7,7 +7,7 @@ import { ProductCard } from "@/components/product-card";
 import { ProductGallery } from "@/components/product-gallery";
 import { formatPrice } from "@/lib/format";
 import { getCategories, getProductBySlug, getPublishedProducts, getSettings } from "@/lib/queries";
-import { waLink } from "@/lib/whatsapp";
+import { WA_MESSAGES, waLink } from "@/lib/whatsapp";
 
 export async function generateMetadata({ params }: PageProps<"/tienda/[slug]">): Promise<Metadata> {
   const product = await getProductBySlug((await params).slug);
@@ -80,7 +80,7 @@ export default async function ProductPage({ params }: PageProps<"/tienda/[slug]"
                     : "Disponible para envío."}
             </p>
             <a
-              href={waLink(settings.whatsapp, `¡Hola PLAZA! Tengo una pregunta sobre "${product.name}".`)}
+              href={waLink(settings.whatsapp, WA_MESSAGES.product(product.name))}
               target="_blank"
               rel="noreferrer"
               className="mt-4 inline-block text-xs font-semibold tracking-wider text-cyan uppercase underline-offset-4 hover:underline"

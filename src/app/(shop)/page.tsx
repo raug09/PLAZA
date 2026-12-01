@@ -5,6 +5,7 @@ import { ProductCard } from "@/components/product-card";
 import { ProductImage } from "@/components/product-image";
 import { accentBg, formatDate, onAccent } from "@/lib/format";
 import { getCategories, getPublishedPosts, getPublishedProducts, getSettings } from "@/lib/queries";
+import { WA_MESSAGES, waLink } from "@/lib/whatsapp";
 
 const FEATURES = [
   { icon: Hand, title: "Hecho", sub: "a mano" },
@@ -202,13 +203,18 @@ export default async function HomePage() {
               ser <span className="text-cyan">único.</span>
             </h2>
             <p className="max-w-sm text-sm text-muted">
-              ¿Tienes una idea? Hacemos tapetes, joyas y accesorios personalizados. Cuéntanos qué
-              imaginas y lo hacemos realidad.
+              ¿Tienes una idea? Hacemos tapetes, joyas y accesorios personalizados. Escríbenos por
+              WhatsApp con tu idea y fotos de referencia, y te cotizamos.
             </p>
             <div className="flex flex-wrap items-center gap-6">
-              <Link href="/contacto" className="btn-primary">
+              <a
+                href={waLink(settings.whatsapp, WA_MESSAGES.custom)}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary"
+              >
                 Pedir personalizado <ArrowUpRight className="size-4" />
-              </Link>
+              </a>
               <div className="flex gap-3">
                 {promo.map((p) => (
                   <Link
