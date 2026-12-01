@@ -52,6 +52,27 @@ Copia `.env.example` a `.env.local` y ajusta los valores:
 4. Se abre WhatsApp con el resumen del pedido, listo para enviar al número configurado en **Panel → Ajustes**.
 5. Desde **Panel → Pedidos** cambias el estado. Al **confirmar** un pedido se descuenta el stock, y si lo cancelas se devuelve.
 
+## Boletín por correo
+
+Las personas se suscriben desde el pie de página y el envío se hace desde **Panel → Boletín**.
+
+- **Autorización (Ley 1581 de 2012):** la casilla de autorización es obligatoria y no viene marcada. Cada suscriptor guarda la fecha, la versión de la política (`POLICY_VERSION` en `src/lib/legal.ts`) y el origen. Es la prueba de autorización y se puede exportar en CSV.
+- **Doble confirmación:** nadie recibe boletines hasta que confirma desde el enlace del correo. Los enlaces piden un clic para que los filtros antispam no confirmen solos.
+- **Baja:** cada boletín trae un enlace de baja y los encabezados `List-Unsubscribe` y `List-Unsubscribe-Post` (RFC 8058), para el botón "Cancelar suscripción" de Gmail y Outlook.
+- **Supresión:** desde el panel se eliminan todos los datos de una persona que lo pida.
+- **Política de datos:** está en `/politica-de-datos` y toma los datos del responsable de **Panel → Ajustes → Datos legales**.
+
+Configuración (ver `.env.example`):
+
+| Variable | Para qué sirve |
+| --- | --- |
+| `RESEND_API_KEY` | Clave de [Resend](https://resend.com) con permiso de envío. |
+| `EMAIL_FROM` | Remitente con un dominio verificado en Resend, ej. `PLAZA <hola@tudominio.com>`. |
+| `NEWSLETTER_SECRET` | Firma los enlaces de confirmación y de baja. No lo cambies después de publicar. |
+| `EMAIL_TRANSPORT=console` | Opcional: muestra los correos en la consola en lugar de enviarlos (pruebas). |
+
+Sin `RESEND_API_KEY`, en desarrollo los correos se muestran en la consola. En producción la suscripción avisa que no se pudo enviar la confirmación.
+
 ## Marca
 
 - **Tipografía KidDos**: el archivo original no trae tildes, ñ ni ¿¡. `public/fonts/KidDos.ttf` es una versión con esas letras agregadas, construidas con el script `scripts/kiddos-acentos.py`. El archivo original está en `docs/fonts/`.

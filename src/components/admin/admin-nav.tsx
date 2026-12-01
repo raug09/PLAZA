@@ -7,6 +7,7 @@ import {
   CircleHelp,
   ExternalLink,
   Inbox,
+  Mail,
   LayoutGrid,
   LogOut,
   Newspaper,
@@ -25,6 +26,7 @@ const ITEMS = [
   { href: "/admin/blog", label: "Blog", icon: Newspaper },
   { href: "/admin/faq", label: "Preguntas", icon: CircleHelp },
   { href: "/admin/mensajes", label: "Mensajes", icon: Inbox, badge: "mensajes" },
+  { href: "/admin/boletin", label: "Boletín", icon: Mail },
   { href: "/admin/ajustes", label: "Ajustes", icon: Settings },
 ] as const;
 

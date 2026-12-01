@@ -246,6 +246,21 @@ export function SettingsForm({ settings }: { settings: Settings }) {
         {field("heroSubtitle", "Texto bajo el título", { area: true })}
         {field("shippingNote", "Nota de envíos", { area: true })}
       </section>
+      <section id="legal" className="scroll-mt-24 space-y-5 rounded-3xl border border-line bg-ink-2 p-6 xl:col-span-2">
+        <div>
+          <h2 className="font-display text-3xl">Datos legales</h2>
+          <p className="mt-1 text-sm text-muted">
+            Identifican al responsable de los datos personales en la Política de Tratamiento de Datos (Ley 1581 de
+            2012) y en el pie de cada boletín. Son públicos.
+          </p>
+        </div>
+        <div className="grid gap-5 md:grid-cols-2">
+          {field("legalName", "Nombre completo del responsable", { hint: "Persona natural que opera PLAZA." })}
+          {field("legalId", "Documento de identidad", { hint: "Ej: C.C. 1.234.567.890 o tu RUT. Aparece en la política." })}
+          {field("legalAddress", "Dirección de contacto", { hint: "Dirección física para notificaciones." })}
+          {field("privacyEmail", "Correo para datos personales", { type: "email", hint: "Si lo dejas vacío se usa el correo de contacto." })}
+        </div>
+      </section>
       <div className="flex items-center gap-4 xl:col-span-2">
         <button type="submit" disabled={pending} className="btn-primary px-8 py-4">
           {pending ? "Guardando…" : "Guardar ajustes"}

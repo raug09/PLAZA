@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { StatusPill } from "@/components/admin/ui";
 import { readDb } from "@/lib/db";
+import { missingLegalFields } from "@/lib/legal";
 import { accentBg, formatDate, formatPrice } from "@/lib/format";
 
 export default async function Dashboard() {
@@ -45,6 +46,10 @@ export default async function Dashboard() {
         sold: items.reduce((n, p) => n + (soldByProduct.get(p.id) ?? 0), 0),
       };
     });
+
+  const confirmedSubs = db.subscribers.filter((s) => s.status === "confirmado").length;
+  const pendingSubs = db.subscribers.filter((s) => s.status === "pendiente").length;
+  const legalMissing = missingLegalFields(db.settings);
 
   const greeting = now.getHours() < 12 ? "Buenos días" : now.getHours() < 19 ? "Buenas tardes" : "Buenas noches";
 
@@ -184,18 +189,25 @@ export default async function Dashboard() {
         </ul>
       </section>
 
-      {/* Comunidad */}
+      {/* Boletín */}
       <section className="col-span-2 flex flex-col justify-between rounded-3xl border border-line bg-ink-2 p-6">
-        <TileHead title="Comunidad" href="/admin/mensajes#comunidad" icon={<Users className="size-4 text-cyan" />} />
+        <TileHead title="Boletín" href="/admin/boletin" icon={<Users className="size-4 text-cyan" />} />
         <div className="mt-4 flex items-end justify-between gap-4">
-          <p className="font-display text-5xl text-cyan">{db.subscribers.length}</p>
-          <ul className="min-w-0 text-right text-xs text-muted">
-            {db.subscribers.slice(0, 3).map((s) => (
-              <li key={s.email} className="truncate">
-                {s.email}
-              </li>
-            ))}
-          </ul>
+          <div>
+            <p className="font-display text-5xl leading-none text-cyan">{confirmedSubs}</p>
+            <p className="mt-1 text-xs text-muted">suscriptores confirmados</p>
+          </div>
+          <p className="text-right text-xs text-muted">
+            {pendingSubs} por confirmar
+            {legalMissing.length > 0 && (
+              <>
+                <br />
+                <Link href="/admin/ajustes#legal" className="text-yellow hover:underline">
+                  Completa los datos legales
+                </Link>
+              </>
+            )}
+          </p>
         </div>
       </section>
 

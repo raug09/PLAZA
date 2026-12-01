@@ -20,6 +20,10 @@ export const seed: Database = {
     shippingNote:
       "Enviamos a toda Colombia. El valor del envío se calcula según tu ciudad y te lo confirmamos por WhatsApp.",
     announcement: "Envíos a toda Colombia · Piezas únicas hechas a mano en Guarne",
+    legalName: "",
+    legalId: "",
+    legalAddress: "",
+    privacyEmail: "",
   },
   categories: [
     {
@@ -163,6 +167,7 @@ export const seed: Database = {
   ],
   messages: [],
   subscribers: [],
+  campaigns: [],
 };
 
 function p(

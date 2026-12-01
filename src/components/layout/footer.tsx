@@ -19,6 +19,7 @@ export function Footer({ settings, categories }: { settings: Settings; categorie
       title: "Info",
       links: [
         { href: "/preguntas-frecuentes", label: "Preguntas frecuentes" },
+        { href: "/politica-de-datos", label: "Política de datos" },
         { href: "/blog", label: "Blog" },
         { href: "/contacto", label: "Contacto" },
       ],

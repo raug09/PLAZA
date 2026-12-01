@@ -3,7 +3,9 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { checkPassword, createSession, destroySession, requireAdmin } from "@/lib/auth";
-import { newId, updateDb } from "@/lib/db";
+import { newId, readDbRaw, updateDb } from "@/lib/db";
+import { sendBatch, sendEmail } from "@/lib/email";
+import { campaignEmail, siteUrl } from "@/lib/newsletter";
 import { slugify } from "@/lib/format";
 import { deleteImage, filesFrom, saveImage } from "@/lib/uploads";
 import { ORDER_STATUSES, type Accent, type OrderStatus } from "@/lib/types";
@@ -367,12 +369,117 @@ export async function deleteMessage(id: string) {
   refresh();
 }
 
-export async function deleteSubscriber(email: string) {
+/** Supresión total de un suscriptor (derecho de supresión, Ley 1581). */
+export async function deleteSubscriber(id: string) {
   await requireAdmin();
   await updateDb((db) => {
-    db.subscribers = db.subscribers.filter((s) => s.email !== email);
+    db.subscribers = db.subscribers.filter((s) => s.id !== id);
   });
   refresh();
+}
+
+/* ---------------------------- Boletín ---------------------------- */
+
+export type CampaignState = (ActionState & { id?: string }) | null;
+
+function campaignFields(fd: FormData) {
+  return {
+    subject: str(fd, "subject", 150),
+    preheader: str(fd, "preheader", 150),
+    body: str(fd, "body", 20000),
+  };
+}
+
+/** Guarda el borrador y devuelve su id. */
+async function upsertDraft(fd: FormData): Promise<{ id?: string; error?: string }> {
+  const data = campaignFields(fd);
+  if (!data.subject) return { error: "Escribe el asunto del correo." };
+  if (data.body.length < 10) return { error: "Escribe el contenido del boletín." };
+  const id = str(fd, "id");
+  return updateDb((db) => {
+    const now = new Date().toISOString();
+    const existing = db.campaigns.find((c) => c.id === id);
+    if (existing) {
+      if (existing.status !== "borrador") return { error: "Este boletín ya se envió y no se puede editar." };
+      Object.assign(existing, data, { updatedAt: now });
+      return { id: existing.id };
+    }
+    const campaign = { id: newId("bol"), ...data, status: "borrador" as const, createdAt: now, updatedAt: now };
+    db.campaigns.unshift(campaign);
+    return { id: campaign.id };
+  });
+}
+
+export async function saveCampaign(_prev: CampaignState, fd: FormData): Promise<CampaignState> {
+  await requireAdmin();
+  const intent = str(fd, "intent");
+  const saved = await upsertDraft(fd);
+  if (saved.error || !saved.id) return { ok: false, message: saved.error ?? "No se pudo guardar." };
+  refresh();
+
+  if (intent === "test") {
+    const to = str(fd, "testEmail", 120).toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(to)) {
+      return { ok: false, message: "Escribe un correo válido para la prueba.", id: saved.id };
+    }
+    const db = await readDbRaw();
+    const res = await sendEmail(campaignEmail(db.settings, await siteUrl(), to, campaignFields(fd)));
+    return res.ok
+      ? { ok: true, message: `Prueba enviada a ${to} ✔ Revísala antes de enviar a todos.`, id: saved.id }
+      : { ok: false, message: res.error, id: saved.id };
+  }
+
+  if (intent === "send") {
+    // Marcar como enviado ANTES de enviar: dos clics nunca envían dos veces.
+    const claim = await updateDb((db) => {
+      const c = db.campaigns.find((x) => x.id === saved.id);
+      if (!c || c.status !== "borrador") return null;
+      const recipients = db.subscribers.filter((x) => x.status === "confirmado").map((x) => x.email);
+      if (recipients.length === 0) return { recipients, campaign: c, settings: db.settings };
+      c.status = "enviado";
+      c.sentAt = new Date().toISOString();
+      c.recipients = recipients.length;
+      return { recipients, campaign: { ...c }, settings: db.settings };
+    });
+    if (!claim) return { ok: false, message: "Este boletín ya se envió.", id: saved.id };
+    if (claim.recipients.length === 0) {
+      return { ok: false, message: "Aún no hay suscriptores confirmados. El borrador quedó guardado.", id: saved.id };
+    }
+    const base = await siteUrl();
+    const result = await sendBatch(claim.recipients.map((to) => campaignEmail(claim.settings, base, to, claim.campaign)));
+    await updateDb((db) => {
+      const c = db.campaigns.find((x) => x.id === saved.id);
+      if (!c) return;
+      if (result.sent === 0) {
+        // Nada salió: vuelve a borrador para reintentar.
+        c.status = "borrador";
+        c.sentAt = undefined;
+        c.recipients = undefined;
+      } else {
+        c.failed = result.failed;
+      }
+    });
+    refresh();
+    if (result.sent === 0) return { ok: false, message: result.error ?? "No se pudo enviar.", id: saved.id };
+    return {
+      ok: true,
+      message: result.failed
+        ? `Enviado a ${result.sent} personas; ${result.failed} fallaron (${result.error}).`
+        : `¡Boletín enviado a ${result.sent} ${result.sent === 1 ? "persona" : "personas"}! ✔`,
+      id: saved.id,
+    };
+  }
+
+  return { ok: true, message: "Borrador guardado ✔", id: saved.id };
+}
+
+export async function deleteCampaign(id: string) {
+  await requireAdmin();
+  await updateDb((db) => {
+    db.campaigns = db.campaigns.filter((c) => c.id !== id || c.status !== "borrador");
+  });
+  refresh();
+  redirect("/admin/boletin");
 }
 
 /* ---------------------------- Ajustes ---------------------------- */
@@ -394,6 +501,10 @@ export async function saveSettings(_prev: ActionState, fd: FormData): Promise<Ac
       heroSubtitle: str(fd, "heroSubtitle", 400),
       shippingNote: str(fd, "shippingNote", 300),
       announcement: str(fd, "announcement", 160),
+      legalName: str(fd, "legalName", 120),
+      legalId: str(fd, "legalId", 60),
+      legalAddress: str(fd, "legalAddress", 160),
+      privacyEmail: str(fd, "privacyEmail", 120),
     };
   });
   refresh();

@@ -4,7 +4,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { connection } from "next/server";
 import { seed } from "./seed";
-import type { Database } from "./types";
+import type { Database, Subscriber } from "./types";
 
 /**
  * Almacenamiento en un archivo JSON (data/db.json).
@@ -51,7 +51,26 @@ async function load(): Promise<Database> {
     await ensureFile();
     raw = await fs.readFile(DB_FILE, "utf8");
   }
-  return { ...structuredClone(seed), ...JSON.parse(raw) } as Database;
+  return normalize(JSON.parse(raw));
+}
+
+/** Completa campos nuevos en datos guardados por versiones anteriores del sitio. */
+function normalize(data: Partial<Database>): Database {
+  const base = structuredClone(seed);
+  const db = { ...base, ...data } as Database;
+  db.settings = { ...base.settings, ...data.settings };
+  db.campaigns ??= [];
+  db.subscribers = (db.subscribers ?? []).map((s) => {
+    const legacy = s as Partial<Subscriber> & { email: string; createdAt: string };
+    return {
+      ...legacy,
+      id: legacy.id ?? newId("sub"),
+      // Suscripciones antiguas no tienen autorización registrada: quedan pendientes de confirmar.
+      status: legacy.status ?? "pendiente",
+      consent: legacy.consent ?? { at: legacy.createdAt, policyVersion: "sin-registro", source: "anterior" },
+    } as Subscriber;
+  });
+  return db;
 }
 
 async function save(db: Database) {
@@ -63,6 +82,12 @@ async function save(db: Database) {
 /** Lectura para páginas: fuerza render dinámico para ver siempre datos frescos. */
 export async function readDb(): Promise<Database> {
   await connection();
+  await state.queue;
+  return load();
+}
+
+/** Lectura para server actions y rutas (sin marcar la página como dinámica). */
+export async function readDbRaw(): Promise<Database> {
   await state.queue;
   return load();
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { sendContact } from "@/app/actions";
 
@@ -35,6 +36,13 @@ export function ContactForm() {
       <button type="submit" disabled={pending} className="btn-primary">
         {pending ? "Enviando…" : "Enviar mensaje"}
       </button>
+      <p className="text-xs text-muted">
+        Usamos tus datos solo para responderte, según nuestra{" "}
+        <Link href="/politica-de-datos" className="text-cream underline underline-offset-2 hover:text-yellow">
+          Política de datos
+        </Link>
+        .
+      </p>
     </form>
   );
 }

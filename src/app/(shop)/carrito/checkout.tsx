@@ -204,6 +204,13 @@ export function Checkout({ shippingNote }: { shippingNote: string }) {
           {pending ? "Registrando tu pedido…" : "Enviar pedido por WhatsApp"}
         </button>
         <p className="text-xs text-muted">{shippingNote}</p>
+        <p className="text-xs text-muted">
+          Al enviar tu pedido usamos tus datos solo para gestionarlo, según nuestra{" "}
+          <Link href="/politica-de-datos" className="text-cream underline underline-offset-2 hover:text-yellow">
+            Política de datos
+          </Link>
+          .
+        </p>
       </form>
 
       <aside className="h-fit rounded-3xl border border-line p-6 md:p-8 lg:sticky lg:top-28">

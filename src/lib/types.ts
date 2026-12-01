@@ -92,9 +92,35 @@ export interface Message {
   createdAt: string;
 }
 
+export type SubscriberStatus = "pendiente" | "confirmado" | "baja";
+
 export interface Subscriber {
+  id: string;
   email: string;
+  status: SubscriberStatus;
+  /** Prueba de la autorización (Ley 1581 de 2012). */
+  consent: {
+    at: string;
+    policyVersion: string;
+    source: string;
+  };
+  confirmationSentAt?: string;
+  confirmedAt?: string;
+  unsubscribedAt?: string;
   createdAt: string;
+}
+
+export interface Campaign {
+  id: string;
+  subject: string;
+  preheader: string;
+  body: string; // párrafos separados por línea en blanco
+  status: "borrador" | "enviado";
+  sentAt?: string;
+  recipients?: number;
+  failed?: number;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface Settings {
@@ -107,6 +133,11 @@ export interface Settings {
   heroSubtitle: string;
   shippingNote: string;
   announcement: string;
+  /** Responsable del tratamiento de datos (Ley 1581 de 2012). */
+  legalName: string;
+  legalId: string;
+  legalAddress: string;
+  privacyEmail: string;
 }
 
 export interface Database {
@@ -118,5 +149,6 @@ export interface Database {
   faqs: Faq[];
   messages: Message[];
   subscribers: Subscriber[];
+  campaigns: Campaign[];
   orderSeq: number;
 }
