@@ -69,7 +69,7 @@ export default async function NewsletterAdmin({ searchParams }: PageProps<"/admi
           { n: unsubscribed, label: "de baja", cls: "bg-ink-2 border border-line" },
         ].map((s) => (
           <div key={s.label} className={`rounded-3xl p-5 ${s.cls}`}>
-            <p className="font-display text-4xl leading-none md:text-5xl">{s.n}</p>
+            <p className="numeral text-3xl leading-none md:text-4xl">{s.n}</p>
             <p className="mt-1 text-xs opacity-80">{s.label}</p>
           </div>
         ))}

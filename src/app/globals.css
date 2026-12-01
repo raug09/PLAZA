@@ -115,11 +115,12 @@ dd {
   -webkit-text-stroke: 1.5px color-mix(in oklab, var(--color-cream) 22%, transparent);
 }
 
-/* Sombra "extruida" como el logo: violeta con borde rosa */
-@utility text-extrude {
-  text-shadow:
-    3px 3px 0 var(--color-pink),
-    6px 6px 0 color-mix(in oklab, var(--color-pink) 40%, transparent);
+/* Cifras grandes: Montserrat, porque en KidDos el "1" se confunde con la "l". */
+@utility numeral {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
 
 @utility grain {
@@ -140,9 +141,6 @@ dd {
 }
 @utility btn-primary {
   @apply btn bg-yellow text-ink hover:-translate-y-0.5 hover:shadow-[4px_4px_0_var(--color-pink)];
-}
-@utility btn-violet {
-  @apply btn bg-violet text-white hover:-translate-y-0.5 hover:shadow-[4px_4px_0_var(--color-pink)];
 }
 @utility btn-ghost {
   @apply btn border border-line text-cream hover:border-cream;

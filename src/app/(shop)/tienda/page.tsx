@@ -49,7 +49,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/tienda">) {
     <div className="container-plaza pt-10">
       <header className="flex flex-col gap-8 border-b border-line pb-10 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="font-display text-7xl leading-none uppercase md:text-8xl">
+          <h1 className="font-display text-[clamp(2.75rem,13vw,6rem)] leading-none uppercase">
             {active ? active.name : "Tienda"}
           </h1>
           <p className="mt-4 max-w-md text-sm text-muted">

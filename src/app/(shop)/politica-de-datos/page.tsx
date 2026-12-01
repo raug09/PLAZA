@@ -26,13 +26,13 @@ export default async function PrivacyPolicyPage() {
 
   return (
     <article className="container-plaza max-w-3xl pt-10">
-      <h1 className="font-display text-5xl leading-[0.95] md:text-7xl">Política de tratamiento de datos personales</h1>
+      <h1 className="font-display text-[clamp(2.25rem,8vw,4.5rem)] leading-[0.95]">Política de tratamiento de datos personales</h1>
       <p className="mt-6 text-sm text-muted">
         Versión {POLICY_VERSION} · Vigente desde el {versionDate}. Elaborada conforme a la Ley 1581 de 2012 y el
         Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015).
       </p>
 
-      <div className="mt-10 max-w-[68ch] space-y-10 text-base leading-relaxed text-cream/85 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-cream [&_li]:ml-5 [&_li]:list-disc [&_ul]:space-y-1.5">
+      <div className="mt-10 max-w-[38rem] space-y-10 text-base leading-relaxed text-cream/85 [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-cream [&_li]:ml-5 [&_li]:list-disc [&_ul]:space-y-1.5">
         <section>
           <h2>1. Responsable del tratamiento</h2>
           <p>

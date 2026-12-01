@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T16:27:26+00:00",
+  "generatedAt": "2026-12-01T23:25:32+00:00",
   "title": "Design System: PLAZA",
   "extensions": {
     "colorMeta": {
@@ -166,7 +166,7 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Nombres de producto en tarjetas (13px en celular, 16px en escritorio)."
+        "purpose": "Nombres de producto en tarjetas (14px en celular, 16px en escritorio)."
       },
       "body": {
         "displayName": "Body",
@@ -354,6 +354,11 @@
       {
         "name": "The Hand Voice Rule",
         "body": "KidDos solo habla en títulos. Nunca va en botones, formularios, precios ni párrafos: la mano firma, no llena formularios.",
+        "section": "typography"
+      },
+      {
+        "name": "The Legible Numbers Rule",
+        "body": "Las cifras nunca van en KidDos: su \"1\" se confunde con la \"l\". Contadores, totales y códigos de pedido usan el estilo numeral.",
         "section": "typography"
       },
       {

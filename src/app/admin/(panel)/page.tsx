@@ -151,7 +151,7 @@ export default async function Dashboard() {
       <section className="col-span-2 row-span-2 flex flex-col rounded-3xl border border-line bg-ink-2 p-6 md:col-span-1">
         <TileHead title="Stock bajo" icon={<AlertTriangle className="size-4 text-yellow" />} />
         {lowStock.length === 0 ? (
-          <p className="m-auto text-center text-sm text-muted">Todo en orden ✨</p>
+          <p className="m-auto text-center text-sm text-muted">Todo en orden</p>
         ) : (
           <ul className="mt-4 space-y-2">
             {lowStock.slice(0, 6).map((p) => (
@@ -194,7 +194,7 @@ export default async function Dashboard() {
         <TileHead title="Boletín" href="/admin/boletin" icon={<Users className="size-4 text-cyan" />} />
         <div className="mt-4 flex items-end justify-between gap-4">
           <div>
-            <p className="font-display text-5xl leading-none text-cyan">{confirmedSubs}</p>
+            <p className="numeral text-5xl leading-none text-cyan">{confirmedSubs}</p>
             <p className="mt-1 text-xs text-muted">suscriptores confirmados</p>
           </div>
           <p className="text-right text-xs text-muted">
@@ -251,7 +251,7 @@ function Stat({
         {icon}
       </div>
       <div>
-        <p className="font-display text-4xl leading-none md:text-5xl">{value}</p>
+        <p className="numeral text-3xl leading-none md:text-4xl">{value}</p>
         <p className="mt-1 text-xs opacity-70">{foot}</p>
       </div>
     </>

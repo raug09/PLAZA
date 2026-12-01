@@ -18,12 +18,12 @@ export default async function ContactPage() {
   ];
   return (
     <div className="container-plaza pt-10">
-      <h1 className="font-display text-7xl leading-none uppercase md:text-8xl">Hablemos</h1>
+      <h1 className="font-display text-[clamp(2.75rem,13vw,6rem)] leading-none uppercase">Hablemos</h1>
       <p className="mt-4 max-w-xl text-sm text-muted">
         ¿Una pieza personalizada? Escríbenos por WhatsApp con tu idea y fotos de referencia. Para colaboraciones u
         otras consultas, déjanos tu mensaje aquí.
       </p>
-      <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.4fr]">
+      <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.4fr]">
         <div className="grid gap-4">
           {cards.map(({ icon: Icon, label, value, href, color }) => {
             const inner = (

@@ -40,6 +40,16 @@ typography:
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "0.14em"
+  label-sm:
+    fontFamily: "Montserrat, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "11px"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.2em"
+  numeral:
+    fontFamily: "Montserrat, ui-sans-serif, system-ui, sans-serif"
+    fontWeight: 800
+    letterSpacing: "-0.02em"
 rounded:
   control: "1rem"
   container: "1.5rem"
@@ -156,12 +166,16 @@ Cuatro neones de feria sobre una noche violácea, con crema como luz de bombillo
 ### Hierarchy
 - **Display** (KidDos 400, clamp(3.5rem, 9vw, 8.5rem), interlineado 0.85): solo el título del hero, en mayúsculas.
 - **Headline** (KidDos 400, 3.75rem; 4.5–6rem en títulos de página, interlineado 0.9): títulos de sección y de página, nombres de colección y de producto en su ficha.
-- **Title** (Montserrat 700, 1rem en escritorio y 13px en tarjetas de celular, en mayúsculas): nombres de producto en tarjetas y títulos de formularios del panel.
+- **Title** (Montserrat 700, 1rem en escritorio y 14px en tarjetas de celular, en mayúsculas): nombres de producto en tarjetas y títulos de formularios del panel.
 - **Body** (Montserrat 400, 0.875rem, interlineado 1.625): descripciones y texto corrido; artículos del blog a 1rem con medida máxima de 60ch.
-- **Label** (Montserrat 700, 0.75rem, tracking 0.14–0.2em, mayúsculas): botones, navegación y encabezados de columna. Ningún texto funcional baja de 11px.
+- **Label** (Montserrat 700, 0.75rem, tracking 0.14em, mayúsculas): botones y etiquetas de formulario.
+- **Label pequeño** (Montserrat 700, 11px, tracking 0.2em, mayúsculas): navegación, insignias, filtros y encabezados de columna. Es el piso: ningún texto funcional baja de 11px.
+- **Numeral** (Montserrat 800, cifras tabulares, tracking -0.02em): cifras grandes del panel y códigos de pedido.
 
 ### Named Rules
 **The Hand Voice Rule.** KidDos solo habla en títulos. Nunca va en botones, formularios, precios ni párrafos: la mano firma, no llena formularios.
+
+**The Legible Numbers Rule.** Las cifras nunca van en KidDos: su "1" se confunde con la "l". Contadores, totales y códigos de pedido usan el estilo numeral.
 
 **The No Kicker Rule.** No se ponen etiquetas pequeñas en mayúsculas encima de un título. El título se sostiene solo; fechas, conteos y categorías van debajo, como metadatos.
 

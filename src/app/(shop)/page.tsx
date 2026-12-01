@@ -39,12 +39,12 @@ export default async function HomePage() {
         </div>
         <span
           aria-hidden
-          className="text-outline pointer-events-none absolute top-1/2 -right-8 hidden -translate-y-1/2 font-display text-[22rem] leading-none select-none lg:block [writing-mode:vertical-rl]"
+          className="text-outline pointer-events-none absolute top-1/2 -right-8 hidden -translate-y-1/2 font-display text-[min(22rem,28svh)] leading-none select-none lg:block [writing-mode:vertical-rl]"
         >
           PLAZA
         </span>
 
-        <div className="container-plaza relative grid items-center gap-6 py-10 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:py-12">
+        <div className="container-plaza relative grid grid-cols-1 items-center gap-6 py-10 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:py-12">
           <div className="relative z-10">
             <h1 className="font-display text-[clamp(3.5rem,9vw,8.5rem)] leading-[0.85] uppercase">
               {first}
@@ -116,10 +116,10 @@ export default async function HomePage() {
       </section>
 
       {/* COLECCIONES */}
-      <section className="container-plaza mt-24 grid gap-8 lg:grid-cols-[18rem_1fr]">
+      <section className="container-plaza mt-24 grid grid-cols-1 gap-8 lg:grid-cols-[18rem_1fr]">
         <div className="flex flex-col justify-between gap-8">
           <div>
-            <h2 className="font-display text-6xl leading-[0.9] uppercase">
+            <h2 className="font-display text-[clamp(2.5rem,11vw,3.75rem)] leading-[0.9] uppercase">
               Nuestras <span className="text-pink">técnicas</span>
             </h2>
             <p className="mt-5 max-w-xs text-sm text-muted">
@@ -167,7 +167,7 @@ export default async function HomePage() {
       {/* PRODUCTOS DESTACADOS */}
       <section className="container-plaza mt-28">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <h2 className="font-display text-6xl leading-none uppercase">Favoritos</h2>
+          <h2 className="font-display text-[clamp(2.5rem,11vw,3.75rem)] leading-none uppercase">Favoritos</h2>
           <Link href="/tienda" className="btn-ghost">
             Ver todo <ArrowRight className="size-4" />
           </Link>
@@ -181,7 +181,7 @@ export default async function HomePage() {
 
       {/* BANNER */}
       <section className="container-plaza mt-28">
-        <div className="grid overflow-hidden rounded-3xl border border-line bg-ink-2 lg:grid-cols-[1fr_1.3fr]">
+        <div className="grid grid-cols-1 overflow-hidden rounded-3xl border border-line bg-ink-2 lg:grid-cols-[1fr_1.3fr]">
           <div className="grain relative min-h-72 overflow-hidden bg-yellow">
             <Plus className="absolute top-6 left-6 size-10 text-ink/80" strokeWidth={1.5} aria-hidden />
             <Image
@@ -191,14 +191,9 @@ export default async function HomePage() {
               height={474}
               className="absolute top-[45%] left-1/2 w-[62%] -translate-x-1/2 -translate-y-1/2 -rotate-6 brightness-0 sm:w-[72%] lg:top-1/2"
             />
-            <p className="absolute bottom-6 left-6 text-[11px] leading-relaxed font-bold tracking-[0.2em] text-ink uppercase">
-              Hecho en Guarne
-              <br />
-              para toda Colombia
-            </p>
           </div>
           <div className="flex flex-col justify-center gap-8 p-8 md:p-12">
-            <h2 className="font-display text-6xl leading-[0.9] uppercase md:text-7xl">
+            <h2 className="font-display text-[clamp(2.75rem,13vw,6rem)] leading-[0.9] uppercase">
               Hecho para
               <br />
               ser <span className="text-cyan">único.</span>
@@ -244,7 +239,7 @@ export default async function HomePage() {
       {posts.length > 0 && (
         <section className="container-plaza mt-28">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-display text-6xl leading-none uppercase">
+            <h2 className="font-display text-[clamp(2.5rem,11vw,3.75rem)] leading-none uppercase">
               Desde el <span className="text-violet">taller</span>
             </h2>
             <Link href="/blog" className="btn-ghost">

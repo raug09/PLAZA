@@ -40,7 +40,7 @@ export function Footer({ settings, categories }: { settings: Settings; categorie
       {/* Comunidad (oculta en el carrito: nada compite con el cierre) */}
       <HideOn routes="checkout">
       <section className="container-plaza">
-        <div className="grid items-center gap-6 rounded-3xl border border-line bg-ink-2 p-6 md:grid-cols-[1.2fr_1fr_1.3fr] md:p-10">
+        <div className="grid grid-cols-1 items-center gap-6 rounded-3xl border border-line bg-ink-2 p-6 md:grid-cols-[1.2fr_1fr_1.3fr] md:p-10">
           <h2 className="font-display text-4xl leading-none md:text-5xl">
             Únete a la <span className="text-pink">comunidad</span> PLAZA
           </h2>
@@ -52,7 +52,7 @@ export function Footer({ settings, categories }: { settings: Settings; categorie
       </section>
       </HideOn>
 
-      <div className="container-plaza mt-16 grid gap-12 border-t border-line pt-12 pb-8 lg:grid-cols-[1fr_2fr_1.2fr]">
+      <div className="container-plaza mt-16 grid grid-cols-1 gap-12 border-t border-line pt-12 pb-8 lg:grid-cols-[1fr_2fr_1.2fr]">
         <div className="space-y-4">
           <Image src="/brand/wordmark.png" alt="PLAZA" width={160} height={64} className="h-10 w-auto" />
           <p className="max-w-xs text-sm text-muted">

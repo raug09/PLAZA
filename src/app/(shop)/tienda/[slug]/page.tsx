@@ -45,11 +45,11 @@ export default async function ProductPage({ params }: PageProps<"/tienda/[slug]"
         <ArrowLeft className="size-4" /> Volver a {category?.name.toLowerCase() ?? "la tienda"}
       </Link>
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+      <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         <ProductGallery images={product.images} name={product.name} accent={category?.accent} badge={product.badge} />
 
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <h1 className="font-display text-6xl leading-[0.9] uppercase md:text-7xl">{product.name}</h1>
+          <h1 className="font-display text-[clamp(2.75rem,13vw,6rem)] leading-[0.9] uppercase">{product.name}</h1>
           <p className="mt-5 text-3xl font-bold text-yellow">
             {formatPrice(product.price)}
             {product.compareAtPrice && product.compareAtPrice > product.price && (

@@ -16,7 +16,7 @@ export default async function CollectionsPage() {
 
   return (
     <div className="container-plaza pt-10">
-      <h1 className="font-display text-7xl leading-none uppercase md:text-8xl">Colecciones</h1>
+      <h1 className="font-display text-[clamp(3rem,14vw,6rem)] leading-none uppercase">Colecciones</h1>
       <p className="mt-4 max-w-xl text-sm text-muted">
         PLAZA es aprender y crear. Cada colección es una técnica distinta, y la lista sigue creciendo.
       </p>
@@ -27,7 +27,7 @@ export default async function CollectionsPage() {
           return (
             <section
               key={c.id}
-              className="grid overflow-hidden rounded-3xl border border-line bg-ink-2 md:grid-cols-[1fr_1.4fr]"
+              className="grid grid-cols-1 overflow-hidden rounded-3xl border border-line bg-ink-2 md:grid-cols-[1fr_1.4fr]"
             >
               <Link
                 href={`/tienda?categoria=${c.slug}`}
@@ -45,7 +45,7 @@ export default async function CollectionsPage() {
                   />
                 )}
                 <div className="relative">
-                  <h2 className="font-display text-6xl leading-none uppercase">{c.name}</h2>
+                  <h2 className="font-display text-[clamp(2.5rem,11vw,3.75rem)] leading-none uppercase">{c.name}</h2>
                   <p className="mt-2 text-xs font-bold tracking-[0.2em] uppercase">{items.length} piezas</p>
                 </div>
               </Link>

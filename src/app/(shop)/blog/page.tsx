@@ -17,7 +17,7 @@ export default async function BlogPage() {
   const posts = await getPublishedPosts();
   return (
     <div className="container-plaza pt-10">
-      <h1 className="font-display text-7xl leading-none uppercase md:text-8xl">Blog</h1>
+      <h1 className="font-display text-[clamp(2.75rem,13vw,6rem)] leading-none uppercase">Blog</h1>
       <p className="mt-4 max-w-xl text-sm text-muted">Historias del taller, técnicas y cómo cuidar tus piezas.</p>
 
       {posts.length === 0 ? (

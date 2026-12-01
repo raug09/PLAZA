@@ -27,7 +27,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
       >
         <ArrowLeft className="size-4" /> Volver al blog
       </Link>
-      <h1 className="mt-10 font-display text-5xl leading-[0.95] md:text-7xl">{post.title}</h1>
+      <h1 className="mt-10 font-display text-[clamp(2.25rem,8vw,4.5rem)] leading-[0.95]">{post.title}</h1>
       <p className="mt-6 text-lg text-cream/80">{post.excerpt}</p>
       <p className="mt-4 text-sm text-muted">{formatDate(post.createdAt)}</p>
       {post.cover && (
@@ -35,7 +35,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           <Image src={post.cover} alt="" fill unoptimized className="object-cover" />
         </div>
       )}
-      <div className="mt-10 max-w-[60ch] space-y-6 text-base leading-relaxed text-cream/85">
+      <div className="mt-10 max-w-[38rem] space-y-6 text-base leading-relaxed text-cream/85">
         {post.content.split(/\n\s*\n/).map((para, i) => (
           <p key={i}>{para}</p>
         ))}

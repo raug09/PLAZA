@@ -86,7 +86,7 @@ export function Receipt({
         tabIndex={-1}
         className="font-display text-5xl leading-none text-yellow focus:outline-none md:text-6xl"
       >
-        Pedido {receipt.code}
+        Pedido <span className="numeral tracking-normal whitespace-nowrap">{receipt.code}</span>
       </h2>
       <p className="mt-4 text-base text-cream">
         Quedó registrado. <strong>Solo falta un paso:</strong> presiona <strong>Enviar</strong> en el chat de WhatsApp

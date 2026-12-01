@@ -8,7 +8,7 @@ export default async function CartPage() {
   const settings = await getSettings();
   return (
     <div className="container-plaza pt-10">
-      <h1 className="font-display text-7xl leading-none uppercase md:text-8xl">Tu pedido</h1>
+      <h1 className="font-display text-[clamp(2.75rem,13vw,6rem)] leading-none uppercase">Tu pedido</h1>
       <Checkout shippingNote={settings.shippingNote} />
     </div>
   );

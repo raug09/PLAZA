@@ -50,7 +50,7 @@ export function ProductCard({
       </Link>
       <div className="flex flex-1 items-end justify-between gap-2 p-3 sm:gap-3 sm:p-4">
         <div className="min-w-0">
-          <h3 className="line-clamp-2 text-[13px] leading-tight font-bold break-words uppercase sm:text-base">
+          <h3 className="line-clamp-2 text-sm leading-tight font-bold break-words uppercase sm:text-base">
             <Link href={`/tienda/${product.slug}`} className="hover:text-yellow">
               {product.name}
             </Link>

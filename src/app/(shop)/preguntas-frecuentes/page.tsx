@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 export default async function FaqPage() {
   const [faqs, settings] = await Promise.all([getFaqs(), getSettings()]);
   return (
-    <div className="container-plaza grid gap-12 pt-10 lg:grid-cols-[1fr_1.6fr]">
+    <div className="container-plaza grid grid-cols-1 gap-12 pt-10 lg:grid-cols-[1fr_1.6fr]">
       <div>
-        <h1 className="font-display text-7xl leading-[0.9] uppercase">
+        <h1 className="font-display text-[clamp(2.75rem,13vw,6rem)] leading-[0.9] uppercase">
           Preguntas <span className="text-cyan">frecuentes</span>
         </h1>
         <p className="mt-6 max-w-sm text-sm text-muted">¿No encuentras tu respuesta? Escríbenos y te ayudamos.</p>
@@ -28,7 +28,7 @@ export default async function FaqPage() {
               {f.question}
               <Plus className="size-5 shrink-0 text-yellow transition group-open:rotate-45" />
             </summary>
-            <p className="pb-5 text-sm leading-relaxed text-cream/75">{f.answer}</p>
+            <p className="max-w-[38rem] pb-5 text-sm leading-relaxed text-cream/75">{f.answer}</p>
           </details>
         ))}
       </div>
