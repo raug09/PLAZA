@@ -215,7 +215,7 @@ Táctiles y saltones: pastillas que saltan al tocarlas.
 - **Internal Padding:** 24px por defecto, 32px en banners y 12–16px en tarjetas de producto.
 
 ### Product Card (signature)
-Foto 4:5 arriba con la insignia en pastilla (noche con texto amarillo) en la esquina. Debajo van el nombre en mayúsculas (hasta 2 líneas, nunca recortado a mitad de palabra), la técnica en lavanda gris y el precio con cifras tabulares, más el botón circular amarillo de agregar. Al pasar el cursor, la foto hace zoom de 1.05 en 500ms y aparece una flecha crema en la esquina. Sin foto, se muestra el puesto: bloque del color de la técnica con grano y el cocodrilo en silueta.
+Foto 4:5 arriba con la insignia en pastilla (noche con texto amarillo) en la esquina. Debajo van el nombre en mayúsculas (hasta 2 líneas, nunca recortado a mitad de palabra), la técnica en lavanda gris y el precio con cifras tabulares, más el botón circular amarillo de agregar. Al pasar el cursor, la foto hace zoom de 1.05 en 500ms y aparece una flecha crema en la esquina. Sin foto, se muestra el **letrero de puesto**: el nombre de la pieza en KidDos grande (tamaño relativo al contenedor) sobre el color de la técnica con grano, ligeramente inclinado como un letrero hecho a mano, y el cocodrilo pequeño como firma en una esquina inferior. Inclinación y esquina salen del nombre, así cada pieza conserva siempre su letrero y dos piezas vecinas no se ven iguales. Las miniaturas pequeñas (carrito, resumen) muestran solo el cocodrilo.
 
 ### Inputs / Fields
 - **Style:** fondo noche de puesto, borde de 1px en línea sombra, radio de 16px, padding de 12px × 16px y texto de 14px. La etiqueta va arriba en mayúsculas lavanda de 12px.
@@ -234,7 +234,7 @@ Bloque del color de la técnica, de 24px de radio, con grano y el cocodrilo en s
 - **Do** poner el color en bloques planos y saturados sobre fondo noche, un color de puesto por técnica.
 - **Do** usar amarillo limón para la acción principal de cada vista.
 - **Do** escribir texto blanco puro (no crema) sobre violeta vibrante.
-- **Do** mostrar el puesto (color de la técnica con el cocodrilo en silueta) cuando falta la foto de un producto.
+- **Do** mostrar el letrero de puesto (nombre en KidDos sobre el color de la técnica, cocodrilo como firma) cuando falta la foto de un producto; las colecciones conservan el cocodrilo grande.
 - **Do** usar iconos de trazo lineal de una sola familia (Lucide, trazo 1.4–2.5).
 - **Do** mantener el texto funcional en 11px o más, títulos balanceados y párrafos sin palabras huérfanas.
 - **Do** respetar "reducir movimiento": la flotación del logo, el carrusel del anuncio y los saltos se apagan.

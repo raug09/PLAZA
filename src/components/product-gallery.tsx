@@ -22,6 +22,7 @@ export function ProductGallery({
         <ProductImage
           src={images[current]}
           alt={name}
+          label={name}
           accent={accent}
           priority
           sizes="(min-width: 1024px) 55vw, 100vw"

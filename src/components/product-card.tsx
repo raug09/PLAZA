@@ -25,6 +25,7 @@ export function ProductCard({
         <ProductImage
           src={product.images[0]}
           alt={product.name}
+          label={product.name}
           accent={category?.accent}
           priority={priority}
           className="transition duration-500 group-hover:scale-105"

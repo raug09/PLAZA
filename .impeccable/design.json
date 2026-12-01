@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T15:31:57+00:00",
+  "generatedAt": "2026-12-01T16:27:26+00:00",
   "title": "Design System: PLAZA",
   "extensions": {
     "colorMeta": {
@@ -371,7 +371,7 @@
       "Do poner el color en bloques planos y saturados sobre fondo noche, un color de puesto por técnica.",
       "Do usar amarillo limón para la acción principal de cada vista.",
       "Do escribir texto blanco puro (no crema) sobre violeta vibrante.",
-      "Do mostrar el puesto (color de la técnica con el cocodrilo en silueta) cuando falta la foto de un producto.",
+      "Do mostrar el letrero de puesto (nombre en KidDos sobre el color de la técnica, cocodrilo como firma) cuando falta la foto de un producto; las colecciones conservan el cocodrilo grande.",
       "Do usar iconos de trazo lineal de una sola familia (Lucide, trazo 1.4–2.5).",
       "Do mantener el texto funcional en 11px o más, títulos balanceados y párrafos sin palabras huérfanas.",
       "Do respetar \"reducir movimiento\": la flotación del logo, el carrusel del anuncio y los saltos se apagan."

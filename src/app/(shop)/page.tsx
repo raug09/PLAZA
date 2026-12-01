@@ -24,7 +24,8 @@ export default async function HomePage() {
   const catById = new Map(categories.map((c) => [c.id, c]));
   const featured = products.filter((p) => p.featured).slice(0, 4);
   const latest = (featured.length >= 4 ? featured : products).slice(0, 4);
-  const promo = products.slice(0, 3);
+  // Miniaturas del banner: solo con fotos reales (sin foto se verían todas iguales).
+  const promo = products.filter((p) => p.images.length > 0).slice(0, 3);
   const [first, ...rest] = settings.heroTitle.split(". ");
 
   return (
@@ -215,23 +216,25 @@ export default async function HomePage() {
               >
                 Pedir personalizado <ArrowUpRight className="size-4" />
               </a>
-              <div className="flex gap-3">
-                {promo.map((p) => (
-                  <Link
-                    key={p.id}
-                    href={`/tienda/${p.slug}`}
-                    className="relative size-16 overflow-hidden rounded-2xl border border-line md:size-20"
-                    aria-label={p.name}
-                  >
-                    <ProductImage
-                      src={p.images[0]}
-                      alt={p.name}
-                      accent={catById.get(p.categoryId)?.accent}
-                      sizes="80px"
-                    />
-                  </Link>
-                ))}
-              </div>
+              {promo.length > 0 && (
+                <div className="flex gap-3">
+                  {promo.map((p) => (
+                    <Link
+                      key={p.id}
+                      href={`/tienda/${p.slug}`}
+                      className="relative size-16 overflow-hidden rounded-2xl border border-line md:size-20"
+                      aria-label={p.name}
+                    >
+                      <ProductImage
+                        src={p.images[0]}
+                        alt={p.name}
+                        accent={catById.get(p.categoryId)?.accent}
+                        sizes="80px"
+                      />
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
