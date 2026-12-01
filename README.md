@@ -52,9 +52,9 @@ Copia `.env.example` a `.env.local` y ajusta los valores:
 4. Se abre WhatsApp con el resumen del pedido, listo para enviar al número configurado en **Panel → Ajustes**.
 5. Desde **Panel → Pedidos** cambias el estado. Al **confirmar** un pedido se descuenta el stock, y si lo cancelas se devuelve.
 
-## Pendientes de marca
+## Marca
 
-- **Tipografía KidDos**: no está en Google Fonts. Copia el archivo a `public/fonts/KidDos.woff2` y descomenta el bloque `@font-face` al inicio de `src/app/globals.css`. Mientras tanto se usa *Chewy* para los títulos.
+- **Tipografía KidDos**: el archivo original no trae tildes, ñ ni ¿¡. `public/fonts/KidDos.ttf` es una versión con esas letras agregadas, construidas con el script `scripts/kiddos-acentos.py`. El archivo original está en `docs/fonts/`.
 - **Número de WhatsApp y redes**: se configuran en el panel, en **Ajustes**.
 
 ## Despliegue

@@ -1,16 +1,11 @@
 @import "tailwindcss";
 
-/*
- * KidDos es la tipografía de títulos del brandboard y no está en Google Fonts.
- * Para activarla: copia el archivo a public/fonts/KidDos.woff2 y descomenta
- * este bloque. Mientras tanto se usa "Chewy" como respaldo.
- *
- * @font-face {
- *   font-family: "KidDos";
- *   src: url("/fonts/KidDos.woff2") format("woff2");
- *   font-display: swap;
- * }
- */
+/* KidDos: tipografía de títulos del brandboard (public/fonts/KidDos.ttf). */
+@font-face {
+  font-family: "KidDos";
+  src: url("/fonts/KidDos.ttf") format("truetype");
+  font-display: swap;
+}
 
 @theme {
   --color-ink: #0c0a12;
