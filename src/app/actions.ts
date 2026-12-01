@@ -3,34 +3,48 @@
 import { revalidatePath } from "next/cache";
 import { newId, updateDb } from "@/lib/db";
 import { buildOrderMessage, waLink } from "@/lib/whatsapp";
+import {
+  cleanCustomer,
+  formatMobile,
+  normalizeColombianMobile,
+  validateCustomer,
+  type CustomerInput,
+  type FieldErrors,
+} from "@/lib/checkout-validation";
 import type { Order, OrderItem } from "@/lib/types";
 
 const clean = (v: unknown, max = 300) => String(v ?? "").trim().slice(0, max);
 
 export type PlaceOrderResult =
-  | { ok: true; code: string; url: string }
-  | { ok: false; error: string };
+  | { ok: true; code: string; url: string; items: OrderItem[]; subtotal: number; createdAt: string }
+  | { ok: false; error: string; fields?: FieldErrors };
+
+const REQUEST_ID_RE = /^[a-zA-Z0-9-]{8,64}$/;
 
 export async function placeOrder(input: {
+  /** Identificador del intento de compra: evita pedidos duplicados por doble envío. */
+  requestId: string;
   items: { productId: string; qty: number }[];
-  customer: { name: string; phone: string; city: string; address: string; notes: string };
+  customer: CustomerInput;
 }): Promise<PlaceOrderResult> {
-  const customer = {
-    name: clean(input.customer?.name, 80),
-    phone: clean(input.customer?.phone, 30),
-    city: clean(input.customer?.city, 80),
-    address: clean(input.customer?.address, 160),
-    notes: clean(input.customer?.notes, 500),
-  };
-  if (!customer.name || !customer.phone || !customer.city) {
-    return { ok: false, error: "Completa tu nombre, teléfono y ciudad." };
+  const customer = cleanCustomer(input.customer ?? {});
+  const fields = validateCustomer(customer);
+  if (Object.keys(fields).length > 0) {
+    return { ok: false, error: "Revisa los datos marcados.", fields };
   }
+  customer.phone = formatMobile(normalizeColombianMobile(customer.phone)!);
+
   if (!Array.isArray(input.items) || input.items.length === 0) {
     return { ok: false, error: "Tu carrito está vacío." };
   }
+  const requestId = REQUEST_ID_RE.test(String(input.requestId)) ? String(input.requestId) : undefined;
 
   try {
     const result = await updateDb((db) => {
+      // Mismo intento enviado dos veces (doble clic, reintento): devolver el pedido ya creado.
+      const previous = requestId ? db.orders.find((o) => o.requestId === requestId) : undefined;
+      if (previous) return { order: previous, phone: db.settings.whatsapp };
+
       const items: OrderItem[] = [];
       for (const it of input.items.slice(0, 50)) {
         const product = db.products.find((p) => p.id === it.productId && p.published);
@@ -45,6 +59,7 @@ export async function placeOrder(input: {
       const order: Order = {
         id: newId("ord"),
         code: `PLZ-${String(db.orderSeq).padStart(4, "0")}`,
+        requestId,
         items,
         subtotal: items.reduce((n, i) => n + i.price * i.qty, 0),
         customer,
@@ -56,17 +71,21 @@ export async function placeOrder(input: {
     });
 
     revalidatePath("/admin", "layout");
+    const { order } = result;
     return {
       ok: true,
-      code: result.order.code,
-      url: waLink(result.phone, buildOrderMessage(result.order)),
+      code: order.code,
+      url: waLink(result.phone, buildOrderMessage(order)),
+      items: order.items,
+      subtotal: order.subtotal,
+      createdAt: order.createdAt,
     };
   } catch (err) {
     if (err instanceof Error && err.message === "EMPTY") {
-      return { ok: false, error: "Los productos de tu carrito ya no están disponibles." };
+      return { ok: false, error: "Los productos de tu carrito ya no están disponibles. Vuelve a la tienda y agrégalos de nuevo." };
     }
     console.error(err);
-    return { ok: false, error: "No pudimos registrar el pedido. Intenta de nuevo." };
+    return { ok: false, error: "No pudimos registrar el pedido. Tus datos siguen aquí: intenta de nuevo en un momento." };
   }
 }
 

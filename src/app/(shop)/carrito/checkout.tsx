@@ -1,39 +1,72 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { placeOrder } from "@/app/actions";
 import { useCart } from "@/components/cart/cart-context";
 import { ProductImage } from "@/components/product-image";
+import {
+  LIMITS,
+  cleanCustomer,
+  validateCustomer,
+  type CustomerField,
+  type CustomerInput,
+  type FieldErrors,
+} from "@/lib/checkout-validation";
 import { formatPrice } from "@/lib/format";
+import { Receipt, loadReceipt, saveReceipt, type StoredReceipt } from "./receipt";
+
+const EMPTY: CustomerInput = { name: "", phone: "", city: "", address: "", notes: "" };
+const FIELD_ORDER: CustomerField[] = ["name", "phone", "city"];
+
+function newRequestId() {
+  return typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+}
 
 export function Checkout({ shippingNote }: { shippingNote: string }) {
   const { lines, subtotal, setQty, remove, clear, ready } = useCart();
+  const [values, setValues] = useState<CustomerInput>(EMPTY);
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const [formError, setFormError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
-  const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState<{ code: string; url: string } | null>(null);
+  const [receipt, setReceipt] = useState<StoredReceipt | null>(null);
+  const [justPlaced, setJustPlaced] = useState(false);
+  const [receiptLoaded, setReceiptLoaded] = useState(false);
+  const submitting = useRef(false);
 
-  if (done) {
+  // Un identificador por intento: si el mismo envío llega dos veces, el servidor
+  // devuelve el pedido ya creado. Cambia cuando cambia el contenido del carrito.
+  const cartKey = lines.map((l) => `${l.productId}:${l.qty}`).join("|");
+  const requestId = useMemo(() => newRequestId(), [cartKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- leer el último pedido guardado
+    setReceipt(loadReceipt());
+    setReceiptLoaded(true);
+  }, []);
+
+  if (!ready || !receiptLoaded) {
+    return <div className="mt-10 h-96 animate-pulse rounded-3xl bg-ink-2" aria-busy="true" aria-label="Cargando tu pedido" />;
+  }
+
+  // El recibo se muestra mientras no haya un carrito nuevo en curso.
+  if (receipt && lines.length === 0) {
     return (
-      <div className="mt-10 rounded-3xl border border-line bg-ink-2 p-8 text-center md:p-14">
-        <p className="font-display text-6xl text-yellow">¡Pedido {done.code}!</p>
-        <p className="mx-auto mt-4 max-w-md text-sm text-muted">
-          Si WhatsApp no se abrió solo, usa el botón. Solo tienes que presionar enviar en el chat.
-        </p>
-        <a href={done.url} target="_blank" rel="noreferrer" className="btn-primary mt-8 py-4">
-          Abrir WhatsApp
-        </a>
-        <div className="mt-6">
-          <Link href="/tienda" className="text-xs font-semibold tracking-wider text-muted uppercase hover:text-cream">
-            Seguir comprando
-          </Link>
-        </div>
-      </div>
+      <Receipt
+        receipt={receipt}
+        autoOpen={justPlaced}
+        onNewOrder={() => {
+          saveReceipt(null);
+          setReceipt(null);
+        }}
+      />
     );
   }
 
-  if (ready && lines.length === 0) {
+  if (lines.length === 0) {
     return (
       <div className="mt-10 rounded-3xl border border-dashed border-line py-24 text-center">
         <p className="font-display text-5xl text-violet">Tu carrito está vacío</p>
@@ -44,63 +77,131 @@ export function Checkout({ shippingNote }: { shippingNote: string }) {
     );
   }
 
-  function onSubmit(formData: FormData) {
-    setError(null);
-    const customer = {
-      name: String(formData.get("name") ?? ""),
-      phone: String(formData.get("phone") ?? ""),
-      city: String(formData.get("city") ?? ""),
-      address: String(formData.get("address") ?? ""),
-      notes: String(formData.get("notes") ?? ""),
-    };
+  function update(field: keyof CustomerInput, value: string) {
+    setValues((v) => ({ ...v, [field]: value }));
+    if (field in fieldErrors) setFieldErrors((e) => ({ ...e, [field]: undefined }));
+  }
+
+  function focusFirstError(errors: FieldErrors) {
+    const first = FIELD_ORDER.find((f) => errors[f]);
+    if (first) document.getElementById(`checkout-${first}`)?.focus();
+  }
+
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (submitting.current) return;
+    setFormError(null);
+
+    const customer = cleanCustomer(values);
+    const errors = validateCustomer(customer);
+    setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) {
+      focusFirstError(errors);
+      return;
+    }
+
+    submitting.current = true;
     startTransition(async () => {
-      const res = await placeOrder({
-        items: lines.map((l) => ({ productId: l.productId, qty: l.qty })),
-        customer,
-      });
-      if (!res.ok) {
-        setError(res.error);
-        return;
+      try {
+        const res = await placeOrder({
+          requestId,
+          items: lines.map((l) => ({ productId: l.productId, qty: l.qty })),
+          customer,
+        });
+        if (!res.ok) {
+          setFormError(res.error);
+          if (res.fields) {
+            setFieldErrors(res.fields);
+            focusFirstError(res.fields);
+          }
+          return;
+        }
+        const stored: StoredReceipt = {
+          code: res.code,
+          url: res.url,
+          items: res.items,
+          subtotal: res.subtotal,
+          createdAt: res.createdAt,
+        };
+        saveReceipt(stored);
+        setReceipt(stored);
+        setJustPlaced(true);
+        clear();
+        window.scrollTo({ top: 0 });
+      } catch {
+        setFormError("No pudimos conectarnos. Revisa tu conexión a internet e intenta de nuevo; tus datos siguen aquí.");
+      } finally {
+        submitting.current = false;
       }
-      clear();
-      setDone({ code: res.code, url: res.url });
-      window.location.href = res.url;
     });
   }
 
   return (
+    <>
+    <p className="mt-4 max-w-xl text-sm text-muted">
+      Llena tus datos y te llevamos a WhatsApp con el resumen listo para enviar. Allí confirmamos
+      disponibilidad, valor del envío y forma de pago.
+    </p>
     <div className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
-      <form action={onSubmit} className="space-y-5 rounded-3xl border border-line bg-ink-2 p-6 md:p-8">
+      <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-3xl border border-line bg-ink-2 p-6 md:p-8">
         <h2 className="font-display text-3xl">Tus datos</h2>
         <div className="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label htmlFor="name" className="label">Nombre *</label>
-            <input id="name" name="name" required autoComplete="name" className="field" />
-          </div>
-          <div>
-            <label htmlFor="phone" className="label">Celular *</label>
-            <input id="phone" name="phone" required type="tel" autoComplete="tel" className="field" />
-          </div>
-          <div>
-            <label htmlFor="city" className="label">Ciudad / municipio *</label>
-            <input id="city" name="city" required autoComplete="address-level2" className="field" />
-          </div>
-          <div>
-            <label htmlFor="address" className="label">Dirección</label>
-            <input id="address" name="address" autoComplete="street-address" className="field" />
-          </div>
+          <Field
+            id="name"
+            label="Nombre"
+            required
+            value={values.name}
+            error={fieldErrors.name}
+            onChange={(v) => update("name", v)}
+            input={{ autoComplete: "name", maxLength: LIMITS.name }}
+          />
+          <Field
+            id="phone"
+            label="Celular"
+            required
+            hint="Ej: 300 123 4567. Te escribimos a este número."
+            value={values.phone}
+            error={fieldErrors.phone}
+            onChange={(v) => update("phone", v)}
+            input={{ type: "tel", inputMode: "tel", autoComplete: "tel-national", maxLength: LIMITS.phone }}
+          />
+          <Field
+            id="city"
+            label="Ciudad / municipio"
+            required
+            value={values.city}
+            error={fieldErrors.city}
+            onChange={(v) => update("city", v)}
+            input={{ autoComplete: "address-level2", maxLength: LIMITS.city }}
+          />
+          <Field
+            id="address"
+            label="Dirección"
+            value={values.address}
+            onChange={(v) => update("address", v)}
+            input={{ autoComplete: "street-address", maxLength: LIMITS.address }}
+          />
         </div>
         <div>
-          <label htmlFor="notes" className="label">Notas (colores, tallas, personalización…)</label>
-          <textarea id="notes" name="notes" rows={3} className="field resize-none" />
+          <label htmlFor="checkout-notes" className="label">
+            Notas (colores, tallas, personalización…)
+          </label>
+          <textarea
+            id="checkout-notes"
+            rows={3}
+            maxLength={LIMITS.notes}
+            value={values.notes}
+            onChange={(e) => update("notes", e.target.value)}
+            className="field resize-none"
+          />
         </div>
-        {error && (
+        {formError && (
           <p role="alert" className="rounded-2xl bg-pink/15 px-4 py-3 text-sm text-pink">
-            {error}
+            {formError}
           </p>
         )}
-        <button type="submit" disabled={pending || !ready} className="btn-primary w-full py-4">
-          {pending ? "Preparando tu pedido…" : "Enviar pedido por WhatsApp"}
+        <button type="submit" disabled={pending} aria-busy={pending} className="btn-primary w-full py-4">
+          {pending ? "Registrando tu pedido…" : "Enviar pedido por WhatsApp"}
         </button>
         <p className="text-xs text-muted">{shippingNote}</p>
       </form>
@@ -117,11 +218,11 @@ export function Checkout({ shippingNote }: { shippingNote: string }) {
                 <p className="truncate text-sm font-bold uppercase">{l.name}</p>
                 <div className="mt-2 flex items-center gap-3">
                   <div className="flex items-center rounded-full border border-line">
-                    <button type="button" className="grid size-7 place-items-center text-muted hover:text-cream" onClick={() => setQty(l.productId, l.qty - 1)} aria-label="Restar uno">
+                    <button type="button" className="grid size-7 place-items-center text-muted hover:text-cream" onClick={() => setQty(l.productId, l.qty - 1)} aria-label={`Restar uno de ${l.name}`}>
                       <Minus className="size-3" />
                     </button>
                     <span className="w-6 text-center text-xs tabular-nums">{l.qty}</span>
-                    <button type="button" className="grid size-7 place-items-center text-muted hover:text-cream" onClick={() => setQty(l.productId, l.qty + 1)} aria-label="Sumar uno">
+                    <button type="button" className="grid size-7 place-items-center text-muted hover:text-cream" onClick={() => setQty(l.productId, l.qty + 1)} aria-label={`Sumar uno de ${l.name}`}>
                       <Plus className="size-3" />
                     </button>
                   </div>
@@ -130,7 +231,7 @@ export function Checkout({ shippingNote }: { shippingNote: string }) {
                   </button>
                 </div>
               </div>
-              <span className="text-sm font-semibold">{formatPrice(l.price * l.qty)}</span>
+              <span className="text-sm font-semibold tabular-nums">{formatPrice(l.price * l.qty)}</span>
             </li>
           ))}
         </ul>
@@ -141,10 +242,64 @@ export function Checkout({ shippingNote }: { shippingNote: string }) {
           </div>
           <div className="flex justify-between text-lg font-bold">
             <span>Subtotal</span>
-            <span className="text-yellow">{formatPrice(subtotal)}</span>
+            <span className="text-yellow tabular-nums">{formatPrice(subtotal)}</span>
           </div>
         </div>
       </aside>
+    </div>
+    </>
+  );
+}
+
+function Field({
+  id,
+  label,
+  required,
+  hint,
+  value,
+  error,
+  onChange,
+  input,
+}: {
+  id: string;
+  label: string;
+  required?: boolean;
+  hint?: string;
+  value: string;
+  error?: string;
+  onChange: (value: string) => void;
+  input?: React.InputHTMLAttributes<HTMLInputElement>;
+}) {
+  const fullId = `checkout-${id}`;
+  const describedBy = [error && `${fullId}-error`, hint && `${fullId}-hint`].filter(Boolean).join(" ") || undefined;
+  return (
+    <div>
+      <label htmlFor={fullId} className="label">
+        {label}
+        {required && <span aria-hidden> *</span>}
+      </label>
+      <input
+        id={fullId}
+        name={id}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        required={required}
+        aria-required={required}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy}
+        className={`field ${error ? "border-pink focus:border-pink focus:ring-pink/30" : ""}`}
+        {...input}
+      />
+      {error && (
+        <p id={`${fullId}-error`} className="mt-1.5 text-xs text-pink">
+          {error}
+        </p>
+      )}
+      {hint && !error && (
+        <p id={`${fullId}-hint`} className="mt-1.5 text-xs text-muted">
+          {hint}
+        </p>
+      )}
     </div>
   );
 }

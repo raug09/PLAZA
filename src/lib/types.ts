@@ -50,6 +50,8 @@ export type OrderStatus = (typeof ORDER_STATUSES)[number];
 export interface Order {
   id: string;
   code: string;
+  /** Identificador del intento de compra en el navegador (evita duplicados). */
+  requestId?: string;
   items: OrderItem[];
   subtotal: number;
   customer: {

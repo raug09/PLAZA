@@ -41,7 +41,16 @@ async function ensureFile() {
 
 async function load(): Promise<Database> {
   await ensureFile();
-  const raw = await fs.readFile(DB_FILE, "utf8");
+  let raw: string;
+  try {
+    raw = await fs.readFile(DB_FILE, "utf8");
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
+    // El archivo desapareció con el servidor en marcha: recrearlo desde los datos de ejemplo.
+    state.init = undefined;
+    await ensureFile();
+    raw = await fs.readFile(DB_FILE, "utf8");
+  }
   return { ...structuredClone(seed), ...JSON.parse(raw) } as Database;
 }
 
