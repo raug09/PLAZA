@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { formatPrice } from "@/lib/format";
+import { PAYMENT_METHODS_TEXT } from "@/lib/shop";
 import type { OrderItem } from "@/lib/types";
 
 export interface StoredReceipt {
@@ -127,7 +128,7 @@ export function Receipt({
         </li>
         <li className="flex gap-3">
           <span className="w-4 shrink-0 font-bold text-pink tabular-nums" aria-hidden>3</span>
-          Pagas por Nequi, transferencia o contraentrega, y lo despachamos.
+          Pagas por {PAYMENT_METHODS_TEXT}, y lo despachamos.
         </li>
       </ol>
 

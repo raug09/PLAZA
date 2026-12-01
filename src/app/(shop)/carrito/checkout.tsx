@@ -15,6 +15,7 @@ import {
   type FieldErrors,
 } from "@/lib/checkout-validation";
 import { formatPrice } from "@/lib/format";
+import { PAYMENT_METHODS_TEXT } from "@/lib/shop";
 import { Receipt, loadReceipt, saveReceipt, type StoredReceipt } from "./receipt";
 
 const EMPTY: CustomerInput = { name: "", phone: "", city: "", address: "", notes: "" };
@@ -184,7 +185,7 @@ export function Checkout({ shippingNote }: { shippingNote: string }) {
         </div>
         <div>
           <label htmlFor="checkout-notes" className="label">
-            Notas (colores, tallas, personalización…)
+            Notas (colores, tallas, si es un regalo…)
           </label>
           <textarea
             id="checkout-notes"
@@ -203,7 +204,10 @@ export function Checkout({ shippingNote }: { shippingNote: string }) {
         <button type="submit" disabled={pending} aria-busy={pending} className="btn-primary w-full py-4">
           {pending ? "Registrando tu pedido…" : "Enviar pedido por WhatsApp"}
         </button>
-        <p className="text-xs text-muted">{shippingNote}</p>
+        <p className="text-xs text-muted">
+          <strong className="font-semibold text-cream">Pagas al confirmar:</strong> {PAYMENT_METHODS_TEXT}.{" "}
+          {shippingNote}
+        </p>
         <p className="text-xs text-muted">
           Al enviar tu pedido usamos tus datos solo para gestionarlo, según nuestra{" "}
           <Link href="/politica-de-datos" className="text-cream underline underline-offset-2 hover:text-yellow">
@@ -248,7 +252,7 @@ export function Checkout({ shippingNote }: { shippingNote: string }) {
             <span>Se confirma por WhatsApp</span>
           </div>
           <div className="flex justify-between text-lg font-bold">
-            <span>Subtotal</span>
+            <span>Total sin envío</span>
             <span className="text-yellow tabular-nums">{formatPrice(subtotal)}</span>
           </div>
         </div>

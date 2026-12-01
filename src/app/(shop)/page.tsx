@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Gem, Hand, MessageCircle, Plus, Truck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Hand, MessageCircle, Plus, Truck, Wallet } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import { ProductImage } from "@/components/product-image";
 import { accentBg, formatDate, onAccent } from "@/lib/format";
@@ -9,7 +9,7 @@ import { WA_MESSAGES, waLink } from "@/lib/whatsapp";
 
 const FEATURES = [
   { icon: Hand, title: "Hecho", sub: "a mano" },
-  { icon: Gem, title: "Piezas", sub: "únicas" },
+  { icon: Wallet, title: "Paga al recibir", sub: "o con Nequi" },
   { icon: Truck, title: "Envíos a", sub: "toda Colombia" },
   { icon: MessageCircle, title: "Pedido por", sub: "WhatsApp" },
 ];
@@ -61,7 +61,7 @@ export default async function HomePage() {
                 href="/colecciones"
                 className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] uppercase hover:text-cyan"
               >
-                Explorar <span className="size-2 rounded-full bg-cyan" />
+                Ver colecciones <ArrowRight className="size-4" />
               </Link>
             </div>
           </div>

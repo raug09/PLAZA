@@ -19,7 +19,7 @@ export const seed: Database = {
       "PLAZA es una marca artesanal de Guarne, Antioquia. Joyería, bisutería y tufting hechos pieza por pieza, con colores que no piden permiso.",
     shippingNote:
       "Enviamos a toda Colombia. El valor del envío se calcula según tu ciudad y te lo confirmamos por WhatsApp.",
-    announcement: "Envíos a toda Colombia · Piezas únicas hechas a mano en Guarne",
+    announcement: "Envíos a toda Colombia · Hecho a mano en Guarne · Paga al recibir o con Nequi",
     legalName: "",
     legalId: "",
     legalAddress: "",
@@ -140,7 +140,7 @@ export const seed: Database = {
       id: "faq-1",
       question: "¿Cómo hago un pedido?",
       answer:
-        "Agrega los productos al carrito, llena tus datos y presiona \"Enviar pedido por WhatsApp\". Te llegará el resumen a nuestro chat y desde ahí confirmamos disponibilidad, envío y pago.",
+        "Agrega los productos al carrito, llena tus datos y presiona \"Enviar pedido por WhatsApp\". Se abre el chat con tu pedido listo: solo presiona Enviar. Desde ahí confirmamos disponibilidad, envío y pago.",
       order: 1,
     },
     {
@@ -190,7 +190,7 @@ function p(
     categoryId,
     price,
     shortDescription: o.short,
-    description: `${o.short}\n\nPieza hecha a mano en nuestro taller de Guarne, Antioquia. Cada una puede tener pequeñas variaciones: es parte de su encanto.`,
+    description: `Pieza hecha a mano en nuestro taller de Guarne, Antioquia. Cada una puede tener pequeñas variaciones: es parte de su encanto.`,
     materials: o.materials,
     images: [],
     stock: o.stock,

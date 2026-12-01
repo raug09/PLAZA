@@ -114,7 +114,7 @@ export function CartDrawer() {
             </ul>
             <div className="space-y-4 border-t border-line px-6 py-6">
               <div className="flex items-center justify-between">
-                <span className="eyebrow">Subtotal</span>
+                <span className="eyebrow">Total sin envío</span>
                 <span className="text-xl font-bold">{formatPrice(subtotal)}</span>
               </div>
               <p className="text-xs text-muted">El envío se calcula según tu ciudad y lo confirmamos por WhatsApp.</p>

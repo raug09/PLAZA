@@ -11,7 +11,7 @@ export const NAV = [
   { href: "/tienda", label: "Tienda" },
   { href: "/colecciones", label: "Colecciones" },
   { href: "/blog", label: "Blog" },
-  { href: "/preguntas-frecuentes", label: "FAQ" },
+  { href: "/preguntas-frecuentes", label: "Preguntas" },
   { href: "/contacto", label: "Contacto" },
 ];
 
