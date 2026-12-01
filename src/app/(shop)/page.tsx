@@ -44,7 +44,7 @@ export default async function HomePage() {
           PLAZA
         </span>
 
-        <div className="container-plaza relative grid min-h-[calc(100svh-6rem)] items-center gap-10 py-12 lg:grid-cols-[1.1fr_1fr]">
+        <div className="container-plaza relative grid items-center gap-6 py-10 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:py-12">
           <div className="relative z-10">
             <h1 className="font-display text-[clamp(3.5rem,9vw,8.5rem)] leading-[0.85] uppercase">
               {first}
@@ -60,7 +60,7 @@ export default async function HomePage() {
               </Link>
               <Link
                 href="/colecciones"
-                className="flex items-center gap-2 text-xs font-bold tracking-[0.2em] uppercase hover:text-cyan"
+                className="flex min-h-11 items-center gap-2 text-xs font-bold tracking-[0.2em] uppercase hover:text-cyan"
               >
                 Ver colecciones <ArrowRight className="size-4" />
               </Link>
@@ -68,7 +68,7 @@ export default async function HomePage() {
           </div>
 
           <div className="relative flex items-center justify-center">
-            <div className="relative aspect-square w-full max-w-lg">
+            <div className="relative aspect-square w-full max-w-[17rem] sm:max-w-sm lg:max-w-lg">
               <div className="absolute inset-[12%] rounded-full border border-dashed border-line" />
               <div className="absolute inset-[24%] rounded-full bg-violet/20" />
               <Image
@@ -129,7 +129,7 @@ export default async function HomePage() {
           <div>
             <Link
               href="/colecciones"
-              className="inline-flex items-center gap-2 border-b border-line pb-2 text-xs font-bold tracking-[0.2em] uppercase hover:border-yellow hover:text-yellow"
+              className="inline-flex min-h-11 items-center gap-2 border-b border-line pb-2 text-xs font-bold tracking-[0.2em] uppercase hover:border-yellow hover:text-yellow"
             >
               Ver colecciones <ArrowUpRight className="size-4" />
             </Link>

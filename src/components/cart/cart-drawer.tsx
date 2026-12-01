@@ -45,7 +45,7 @@ export function CartDrawer() {
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="grid size-10 place-items-center rounded-full border border-line hover:border-cream"
+            className="grid size-11 place-items-center rounded-full border border-line hover:border-cream"
             aria-label="Cerrar carrito"
           >
             <X className="size-4" />
@@ -73,14 +73,14 @@ export function CartDrawer() {
                       <Link
                         href={`/tienda/${l.slug}`}
                         onClick={() => setOpen(false)}
-                        className="truncate text-sm font-bold uppercase hover:text-yellow"
+                        className="line-clamp-2 text-sm font-bold break-words uppercase hover:text-yellow"
                       >
                         {l.name}
                       </Link>
                       <button
                         type="button"
                         onClick={() => remove(l.productId)}
-                        className="text-muted hover:text-pink"
+                        className="-m-2 grid size-8 place-items-center rounded-full text-muted hover:text-pink pointer-coarse:size-11"
                         aria-label={`Quitar ${l.name}`}
                       >
                         <Trash2 className="size-4" />
@@ -90,7 +90,7 @@ export function CartDrawer() {
                       <div className="flex items-center rounded-full border border-line">
                         <button
                           type="button"
-                          className="grid size-8 place-items-center text-muted hover:text-cream"
+                          className="grid size-8 place-items-center text-muted hover:text-cream pointer-coarse:size-11"
                           onClick={() => setQty(l.productId, l.qty - 1)}
                           aria-label="Restar uno"
                         >
@@ -99,7 +99,7 @@ export function CartDrawer() {
                         <span className="w-6 text-center text-sm tabular-nums">{l.qty}</span>
                         <button
                           type="button"
-                          className="grid size-8 place-items-center text-muted hover:text-cream"
+                          className="grid size-8 place-items-center text-muted hover:text-cream pointer-coarse:size-11"
                           onClick={() => setQty(l.productId, l.qty + 1)}
                           aria-label="Sumar uno"
                         >

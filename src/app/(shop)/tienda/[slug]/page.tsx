@@ -40,7 +40,7 @@ export default async function ProductPage({ params }: PageProps<"/tienda/[slug]"
     <div className="container-plaza pt-6">
       <Link
         href={category ? `/tienda?categoria=${category.slug}` : "/tienda"}
-        className="inline-flex items-center gap-2 text-sm text-muted hover:text-cream"
+        className="-my-3 inline-flex min-h-11 items-center gap-2 py-3 text-sm text-muted hover:text-cream"
       >
         <ArrowLeft className="size-4" /> Volver a {category?.name.toLowerCase() ?? "la tienda"}
       </Link>
@@ -83,7 +83,7 @@ export default async function ProductPage({ params }: PageProps<"/tienda/[slug]"
               href={waLink(settings.whatsapp, WA_MESSAGES.product(product.name))}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-block text-xs font-semibold tracking-wider text-cyan uppercase underline-offset-4 hover:underline"
+              className="mt-1 inline-flex min-h-11 items-center text-xs font-semibold tracking-wider text-cyan uppercase underline-offset-4 hover:underline"
             >
               Preguntar por WhatsApp
             </a>

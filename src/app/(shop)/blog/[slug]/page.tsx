@@ -23,7 +23,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
     <article className="container-plaza max-w-3xl pt-10">
       <Link
         href="/blog"
-        className="inline-flex items-center gap-2 text-sm text-muted hover:text-cream"
+        className="-my-3 inline-flex min-h-11 items-center gap-2 py-3 text-sm text-muted hover:text-cream"
       >
         <ArrowLeft className="size-4" /> Volver al blog
       </Link>

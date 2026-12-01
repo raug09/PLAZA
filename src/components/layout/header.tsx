@@ -40,7 +40,7 @@ export function Header() {
       }`}
     >
       <div className="container-plaza flex h-16 items-center justify-between gap-6 md:h-20">
-        <Link href="/" className="flex items-center gap-2" aria-label="PLAZA, inicio">
+        <Link href="/" className="flex min-h-11 items-center gap-2" aria-label="PLAZA, inicio">
           <Image src="/brand/croc.png" alt="" width={56} height={33} className="h-7 w-auto" priority />
           <Image
             src="/brand/wordmark.png"
@@ -76,7 +76,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="flex items-center gap-2 rounded-full px-3 py-2 text-[11px] font-semibold tracking-[0.2em] uppercase hover:text-yellow"
+            className="flex min-h-11 items-center gap-2 rounded-full px-3 py-2 text-[11px] font-semibold tracking-[0.2em] uppercase hover:text-yellow"
             aria-label={`Abrir carrito (${count} productos)`}
           >
             <ShoppingBag className="size-4" />

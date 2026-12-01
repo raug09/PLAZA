@@ -63,7 +63,7 @@ export function Footer({ settings, categories }: { settings: Settings; categorie
           {cols.map((col) => (
             <div key={col.title}>
               <h3 className="eyebrow mb-4 !text-cream">{col.title}</h3>
-              <ul className="space-y-2.5">
+              <ul className="space-y-2.5 pointer-coarse:space-y-0.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     {"external" in l ? (
@@ -71,14 +71,14 @@ export function Footer({ settings, categories }: { settings: Settings; categorie
                         href={l.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-xs font-medium tracking-wider text-muted uppercase hover:text-yellow"
+                        className="inline-block text-xs font-medium tracking-wider text-muted uppercase hover:text-yellow pointer-coarse:py-2"
                       >
                         {l.label}
                       </a>
                     ) : (
                       <Link
                         href={l.href}
-                        className="text-xs font-medium tracking-wider text-muted uppercase hover:text-yellow"
+                        className="inline-block text-xs font-medium tracking-wider text-muted uppercase hover:text-yellow pointer-coarse:py-2"
                       >
                         {l.label}
                       </Link>

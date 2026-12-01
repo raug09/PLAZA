@@ -69,9 +69,9 @@ export default async function ShopPage({ searchParams }: PageProps<"/tienda">) {
             name="q"
             defaultValue={q}
             placeholder="Buscar piezas…"
-            className="min-w-0 flex-1 bg-transparent text-sm placeholder:text-muted focus:outline-none"
+            className="h-11 min-w-0 flex-1 bg-transparent text-sm placeholder:text-muted focus:outline-none"
           />
-          <button type="submit" className="grid size-10 place-items-center rounded-full bg-violet" aria-label="Buscar">
+          <button type="submit" className="grid size-11 place-items-center rounded-full bg-violet" aria-label="Buscar">
             <Search className="size-4" />
           </button>
         </form>
@@ -133,7 +133,7 @@ function Chip({ href, active, children }: { href: string; active: boolean; child
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`block rounded-full border px-5 py-2 text-[11px] font-bold tracking-[0.18em] whitespace-nowrap uppercase transition ${
+      className={`flex min-h-11 items-center rounded-full border px-5 py-2 text-[11px] font-bold tracking-[0.18em] whitespace-nowrap uppercase transition ${
         active ? "border-yellow bg-yellow text-ink" : "border-line text-cream/80 hover:border-cream"
       }`}
     >

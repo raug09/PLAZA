@@ -143,7 +143,7 @@ export function Checkout({ shippingNote }: { shippingNote: string }) {
       Llena tus datos y te llevamos a WhatsApp con el resumen listo para enviar. Allí confirmamos
       disponibilidad, valor del envío y forma de pago.
     </p>
-    <div className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
+    <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[1.2fr_1fr]">
       <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-3xl border border-line bg-ink-2 p-6 md:p-8">
         <h2 className="font-display text-3xl">Tus datos</h2>
         <div className="grid gap-5 sm:grid-cols-2">
@@ -217,7 +217,7 @@ export function Checkout({ shippingNote }: { shippingNote: string }) {
         </p>
       </form>
 
-      <aside className="h-fit rounded-3xl border border-line p-6 md:p-8 lg:sticky lg:top-28">
+      <aside className="order-first h-fit rounded-3xl border border-line p-6 md:p-8 lg:sticky lg:top-28 lg:order-none">
         <h2 className="font-display text-3xl">Resumen</h2>
         <ul className="mt-4 divide-y divide-line">
           {lines.map((l) => (
@@ -226,18 +226,18 @@ export function Checkout({ shippingNote }: { shippingNote: string }) {
                 <ProductImage src={l.image} alt={l.name} sizes="64px" />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-bold uppercase">{l.name}</p>
+                <p className="line-clamp-2 text-sm font-bold break-words uppercase">{l.name}</p>
                 <div className="mt-2 flex items-center gap-3">
                   <div className="flex items-center rounded-full border border-line">
-                    <button type="button" className="grid size-7 place-items-center text-muted hover:text-cream" onClick={() => setQty(l.productId, l.qty - 1)} aria-label={`Restar uno de ${l.name}`}>
+                    <button type="button" className="grid size-8 place-items-center text-muted hover:text-cream pointer-coarse:size-11" onClick={() => setQty(l.productId, l.qty - 1)} aria-label={`Restar uno de ${l.name}`}>
                       <Minus className="size-3" />
                     </button>
                     <span className="w-6 text-center text-xs tabular-nums">{l.qty}</span>
-                    <button type="button" className="grid size-7 place-items-center text-muted hover:text-cream" onClick={() => setQty(l.productId, l.qty + 1)} aria-label={`Sumar uno de ${l.name}`}>
+                    <button type="button" className="grid size-8 place-items-center text-muted hover:text-cream pointer-coarse:size-11" onClick={() => setQty(l.productId, l.qty + 1)} aria-label={`Sumar uno de ${l.name}`}>
                       <Plus className="size-3" />
                     </button>
                   </div>
-                  <button type="button" onClick={() => remove(l.productId)} className="text-muted hover:text-pink" aria-label={`Quitar ${l.name}`}>
+                  <button type="button" onClick={() => remove(l.productId)} className="grid size-8 place-items-center rounded-full text-muted hover:text-pink pointer-coarse:size-11" aria-label={`Quitar ${l.name}`}>
                     <Trash2 className="size-4" />
                   </button>
                 </div>

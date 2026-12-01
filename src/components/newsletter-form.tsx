@@ -30,12 +30,12 @@ export function NewsletterForm() {
           required
           autoComplete="email"
           placeholder="Tu correo"
-          className="min-w-0 flex-1 bg-transparent text-sm placeholder:text-muted focus:outline-none"
+          className="h-11 min-w-0 flex-1 bg-transparent text-sm placeholder:text-muted focus:outline-none"
         />
         <button
           type="submit"
           disabled={pending}
-          className="grid size-10 shrink-0 place-items-center rounded-full bg-yellow text-ink transition hover:rotate-45 disabled:opacity-50"
+          className="grid size-11 shrink-0 place-items-center rounded-full bg-yellow text-ink transition hover:rotate-45 disabled:opacity-50"
           aria-label="Suscribirme"
         >
           <ArrowUpRight className="size-4" />
