@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T15:31:57+00:00",
+  "title": "Design System: PLAZA",
+  "extensions": {
+    "colorMeta": {
+      "violeta-vibrante": {
+        "role": "secondary",
+        "displayName": "Violeta Vibrante",
+        "canonical": "#7b46f8",
+        "tonalRamp": [
+          "#0c0326",
+          "#25055b",
+          "#401090",
+          "#642ed1",
+          "#835df7",
+          "#a492fc",
+          "#c9c2fd",
+          "#eeecfe"
+        ]
+      },
+      "cian-brillante": {
+        "role": "tertiary",
+        "displayName": "Cian Brillante",
+        "canonical": "#59dbff",
+        "tonalRamp": [
+          "#020d11",
+          "#022630",
+          "#0a414f",
+          "#0c687e",
+          "#288da8",
+          "#5ab2cc",
+          "#a0d4e5",
+          "#e3f1f6"
+        ]
+      },
+      "rosa-chicle": {
+        "role": "secondary",
+        "displayName": "Rosa Chicle",
+        "canonical": "#ff51cc",
+        "tonalRamp": [
+          "#190211",
+          "#400130",
+          "#690150",
+          "#9e187b",
+          "#cf36a4",
+          "#f568c8",
+          "#f9b0de",
+          "#fde7f4"
+        ]
+      },
+      "amarillo-limon": {
+        "role": "primary",
+        "displayName": "Amarillo Limón",
+        "canonical": "#ffee03",
+        "tonalRamp": [
+          "#0d0c01",
+          "#262300",
+          "#413c02",
+          "#676007",
+          "#8d8300",
+          "#b2a834",
+          "#d3ce8b",
+          "#f1f0da"
+        ]
+      },
+      "noche": {
+        "role": "neutral",
+        "displayName": "Noche",
+        "canonical": "#0c0a12",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#222027",
+          "#3b3943",
+          "#5e5c67",
+          "#817e8a",
+          "#a5a3ad",
+          "#cbc9cf",
+          "#eeeef0"
+        ]
+      },
+      "noche-puesto": {
+        "role": "neutral",
+        "displayName": "Noche de Puesto",
+        "canonical": "#141120",
+        "tonalRamp": [
+          "#0b0a10",
+          "#22202b",
+          "#3b3847",
+          "#5e5c69",
+          "#807e8b",
+          "#a4a3ac",
+          "#cacace",
+          "#eeeeef"
+        ]
+      },
+      "noche-toldo": {
+        "role": "neutral",
+        "displayName": "Noche de Toldo",
+        "canonical": "#1d1930",
+        "tonalRamp": [
+          "#0b0a12",
+          "#211f30",
+          "#3a374e",
+          "#5d5b70",
+          "#807e91",
+          "#a4a3b1",
+          "#cac9d0",
+          "#eeeef0"
+        ]
+      },
+      "linea-sombra": {
+        "role": "neutral",
+        "displayName": "Línea Sombra",
+        "canonical": "#2a2540",
+        "tonalRamp": [
+          "#0b0a13",
+          "#221e31",
+          "#3b3651",
+          "#5d5a73",
+          "#807d94",
+          "#a4a2b3",
+          "#cac9d2",
+          "#eeeef0"
+        ]
+      },
+      "crema-papel": {
+        "role": "neutral",
+        "displayName": "Crema Papel",
+        "canonical": "#f3e8d8",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#24211e",
+          "#3e3a34",
+          "#625d55",
+          "#867f75",
+          "#aaa399",
+          "#cecac3",
+          "#f0eeec"
+        ]
+      },
+      "lavanda-gris": {
+        "role": "neutral",
+        "displayName": "Lavanda Gris",
+        "canonical": "#a49fb8",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#222029",
+          "#3b3846",
+          "#5e5b6d",
+          "#817d92",
+          "#a5a1b6",
+          "#cbc9d4",
+          "#eeeef1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Solo el título del hero, en mayúsculas. KidDos con letras del español agregadas."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de sección y de página, nombres de colección y de producto en su ficha."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nombres de producto en tarjetas (13px en celular, 16px en escritorio)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descripciones y texto corrido; blog a 1rem con 60ch de medida."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Botones, navegación y encabezados; nunca por debajo de 11px."
+      }
+    },
+    "shadows": [
+      {
+        "name": "extrusion",
+        "value": "4px 4px 0 #ff51cc",
+        "purpose": "Hover de botones principales y violetas, con translateY(-2px). Relieve del logo."
+      },
+      {
+        "name": "extrusion-add",
+        "value": "3px 3px 0 #ff51cc",
+        "purpose": "Hover del botón circular de agregar al carrito."
+      },
+      {
+        "name": "extrusion-whatsapp",
+        "value": "4px 4px 0 #7b46f8",
+        "purpose": "Botón flotante de WhatsApp."
+      },
+      {
+        "name": "ambient-glow",
+        "value": "blur(100px–120px) sobre círculos violeta/rosa/cian al 10–40%",
+        "purpose": "Solo el fondo del hero."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "200ms ease, translateY(-2px)",
+        "purpose": "Salto de botones al pasar el cursor."
+      },
+      {
+        "name": "photo-zoom",
+        "value": "500ms, scale(1.05)",
+        "purpose": "Zoom de la foto en tarjetas de producto y colección."
+      },
+      {
+        "name": "arrow-turn",
+        "value": "rotate(45deg)",
+        "purpose": "Flechas circulares de los puestos al pasar el cursor."
+      },
+      {
+        "name": "float",
+        "value": "6s ease-in-out infinite, ±14px y -3°/2°",
+        "purpose": "Logo flotando en el hero; el momento de movimiento principal."
+      },
+      {
+        "name": "marquee",
+        "value": "30s linear infinite",
+        "purpose": "Barra de anuncio."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "duraciones a 0.01ms",
+        "purpose": "Todo lo anterior se apaga con prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal de cada vista: ver tienda, agregar al carrito, enviar pedido.",
+      "html": "<button class=\"ds-btn-primary\">Ver la tienda <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;background:#ffee03;color:#0c0a12;border:0;border-radius:9999px;padding:12px 24px;font:700 12px/1 Montserrat,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:transform .2s,box-shadow .2s}.ds-btn-primary:hover{transform:translateY(-2px);box-shadow:4px 4px 0 #ff51cc}.ds-btn-primary:focus-visible{outline:2px solid #59dbff;outline-offset:3px}"
+    },
+    {
+      "name": "Botón violeta",
+      "kind": "button",
+      "refersTo": "button-violet",
+      "description": "Acción de marca secundaria sobre fondo noche.",
+      "html": "<button class=\"ds-btn-violet\">Ir a la tienda</button>",
+      "css": ".ds-btn-violet{background:#7b46f8;color:#fff;border:0;border-radius:9999px;padding:12px 24px;font:700 12px/1 Montserrat,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:transform .2s,box-shadow .2s}.ds-btn-violet:hover{transform:translateY(-2px);box-shadow:4px 4px 0 #ff51cc}.ds-btn-violet:focus-visible{outline:2px solid #59dbff;outline-offset:3px}"
+    },
+    {
+      "name": "Botón fantasma",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Acciones secundarias como Ver todo o Ir al blog.",
+      "html": "<button class=\"ds-btn-ghost\">Ver todo</button>",
+      "css": ".ds-btn-ghost{background:transparent;color:#f3e8d8;border:1px solid #2a2540;border-radius:9999px;padding:12px 24px;font:700 12px/1 Montserrat,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border-color .2s}.ds-btn-ghost:hover{border-color:#f3e8d8}.ds-btn-ghost:focus-visible{outline:2px solid #59dbff;outline-offset:3px}"
+    },
+    {
+      "name": "Agregar al carrito",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Botón circular de las tarjetas de producto.",
+      "html": "<button class=\"ds-btn-add\" aria-label=\"Agregar al carrito\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg></button>",
+      "css": ".ds-btn-add{display:grid;place-items:center;width:44px;height:44px;border-radius:9999px;border:0;background:#ffee03;color:#0c0a12;cursor:pointer;transition:transform .2s,box-shadow .2s}.ds-btn-add:hover{transform:rotate(12deg);box-shadow:3px 3px 0 #ff51cc}.ds-btn-add:focus-visible{outline:2px solid #59dbff;outline-offset:3px}"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Campos del carrito, contacto y panel.",
+      "html": "<label class=\"ds-field\"><span>Celular *</span><input placeholder=\"300 000 0000\"></label>",
+      "css": ".ds-field{display:block;font-family:Montserrat,system-ui,sans-serif}.ds-field span{display:block;margin-bottom:6px;font-size:12px;font-weight:600;letter-spacing:.025em;text-transform:uppercase;color:#a49fb8}.ds-field input{width:100%;background:#141120;color:#f3e8d8;border:1px solid #2a2540;border-radius:16px;padding:12px 16px;font-size:14px}.ds-field input::placeholder{color:#a49fb8b3}.ds-field input:focus{outline:none;border-color:#7b46f8;box-shadow:0 0 0 2px #7b46f84d}"
+    },
+    {
+      "name": "Filtro de colección",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filtros de técnica en la tienda; el activo es amarillo.",
+      "html": "<div class=\"ds-chips\"><a class=\"ds-chip ds-chip-on\" href=\"#\">Todo</a><a class=\"ds-chip\" href=\"#\">Joyería</a><a class=\"ds-chip\" href=\"#\">Tufting</a></div>",
+      "css": ".ds-chips{display:flex;gap:8px}.ds-chip{border:1px solid #2a2540;color:#f3e8d8cc;border-radius:9999px;padding:8px 20px;font:700 11px/1 Montserrat,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:border-color .2s}.ds-chip:hover{border-color:#f3e8d8}.ds-chip-on{background:#ffee03;border-color:#ffee03;color:#0c0a12}.ds-chip:focus-visible{outline:2px solid #59dbff;outline-offset:3px}"
+    },
+    {
+      "name": "Navegación",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Menú principal; el activo y el hover en amarillo limón.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"on\">Tienda</a><a href=\"#\">Colecciones</a><a href=\"#\">Blog</a><a href=\"#\">Contacto</a></nav>",
+      "css": ".ds-nav{display:flex;gap:32px;background:#0c0a12;padding:16px 24px}.ds-nav a{font:600 11px/1 Montserrat,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#f3e8d8cc;text-decoration:none;transition:color .2s}.ds-nav a:hover,.ds-nav a.on{color:#ffee03}.ds-nav a:focus-visible{outline:2px solid #59dbff;outline-offset:3px}"
+    },
+    {
+      "name": "Tarjeta de producto",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Firma del catálogo: puesto de color con insignia, nombre, técnica, precio y botón de agregar.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-img\"><span class=\"ds-badge\">Nuevo</span></div><div class=\"ds-card-body\"><div><h3>Anillo Luna</h3><p class=\"cat\">Joyería</p><p class=\"price\">$ 85.000</p></div><button class=\"ds-card-add\" aria-label=\"Agregar\">+</button></div></article>",
+      "css": ".ds-card{width:240px;overflow:hidden;border-radius:24px;border:1px solid #2a2540;background:#141120;color:#f3e8d8;font-family:Montserrat,system-ui,sans-serif;transition:border-color .2s}.ds-card:hover{border-color:#7b46f899}.ds-card-img{position:relative;aspect-ratio:4/5;background:#7b46f8}.ds-badge{position:absolute;top:12px;left:12px;background:#0c0a12d9;color:#ffee03;border-radius:9999px;padding:4px 12px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.ds-card-body{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:16px}.ds-card h3{margin:0;font-size:16px;font-weight:700;text-transform:uppercase}.ds-card .cat{margin:4px 0 0;font-size:12px;color:#a49fb8}.ds-card .price{margin:4px 0 0;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.ds-card-add{width:44px;height:44px;border-radius:9999px;border:0;background:#ffee03;color:#0c0a12;font-size:22px;cursor:pointer;transition:transform .2s,box-shadow .2s}.ds-card-add:hover{transform:rotate(12deg);box-shadow:3px 3px 0 #ff51cc}"
+    },
+    {
+      "name": "Puesto de colección",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Bloque de color de una técnica con el nombre en KidDos y flecha giratoria.",
+      "html": "<a class=\"ds-stall\" href=\"#\"><span class=\"name\">Tufting</span><span class=\"arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></span></a>",
+      "css": ".ds-stall{display:flex;align-items:flex-end;justify-content:space-between;width:240px;aspect-ratio:3/4;box-sizing:border-box;padding:24px;border-radius:24px;background:#59dbff;color:#0c0a12;text-decoration:none}.ds-stall .name{font:400 36px/1 KidDos,Chewy,sans-serif;text-transform:uppercase}.ds-stall .arrow{display:grid;place-items:center;width:40px;height:40px;border-radius:9999px;background:#0c0a12;color:#f3e8d8;transition:transform .2s}.ds-stall:hover .arrow{transform:rotate(45deg)}.ds-stall:focus-visible{outline:2px solid #f3e8d8;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Plaza de mercado de noche",
+    "overview": "**Creative North Star: \"Plaza de mercado de noche\"**\n\nPLAZA se ve como una plaza encendida de noche. El fondo es un cielo casi negro con un tinte violeta. Sobre él se arman los puestos: bloques planos de color saturado, uno por cada técnica. Cada colección es un puesto distinto (joyería violeta, bisutería rosa, tufting cian), y caminar por el sitio es pasar de un puesto a otro. El cocodrilo es el vecino que aparece en todas partes: en el logo, como silueta cuando todavía no hay foto y escondido en las esquinas.\n\nEl ambiente es **hecho a mano, juguetón y creativo**. La mano se nota en la tipografía de títulos (KidDos, trazo de marcador), en el grano sutil que cubre los bloques de color y en el cocodrilo dibujado. Lo juguetón vive en el movimiento: los botones saltan, las flechas giran y el logo flota. Lo creativo es que nada es uniforme: cada puesto tiene su color y la plaza crece cuando llega una técnica nueva.\n\nLa densidad es generosa: pocas cosas por pantalla, grandes y claras. La interfaz pone el escenario oscuro y las piezas ponen el color.",
+    "keyCharacteristics": [
+      "Fondo noche con tinte violeta; el color llega en bloques planos y saturados, nunca en degradados de marca.",
+      "Un color de puesto por técnica, del brandboard.",
+      "Títulos en KidDos (mano) y todo lo funcional en Montserrat.",
+      "Formas muy redondeadas: tarjetas suaves y controles en pastilla.",
+      "Reposo plano; al interactuar, salto con la extrusión rosa del logo.",
+      "El cocodrilo como silueta de reserva y como firma."
+    ],
+    "rules": [
+      {
+        "name": "The Puesto Rule",
+        "body": "Cada técnica tiene un solo color de puesto y lo usa en todas partes: tarjeta de colección, reserva de foto y punto en el panel. Una técnica nueva toma uno de los cuatro neones y no inventa un quinto.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lemon Means Go Rule",
+        "body": "El amarillo limón se reserva para la acción. Un bloque amarillo decorativo solo es válido si no compite con un botón amarillo en la misma vista.",
+        "section": "colors"
+      },
+      {
+        "name": "The Night Is Never Gray Rule",
+        "body": "Los neutros llevan tinte violeta. No se usan grises puros ni negro #000.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hand Voice Rule",
+        "body": "KidDos solo habla en títulos. Nunca va en botones, formularios, precios ni párrafos: la mano firma, no llena formularios.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Kicker Rule",
+        "body": "No se ponen etiquetas pequeñas en mayúsculas encima de un título. El título se sostiene solo; fechas, conteos y categorías van debajo, como metadatos.",
+        "section": "typography"
+      },
+      {
+        "name": "The Extrusion Rule",
+        "body": "La única sombra dura es la del logo: rosa (o violeta en WhatsApp), desplazada 4px, sin desenfoque y solo en elementos presionables. No se usan sombras suaves genéricas en tarjetas.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do poner el color en bloques planos y saturados sobre fondo noche, un color de puesto por técnica.",
+      "Do usar amarillo limón para la acción principal de cada vista.",
+      "Do escribir texto blanco puro (no crema) sobre violeta vibrante.",
+      "Do mostrar el puesto (color de la técnica con el cocodrilo en silueta) cuando falta la foto de un producto.",
+      "Do usar iconos de trazo lineal de una sola familia (Lucide, trazo 1.4–2.5).",
+      "Do mantener el texto funcional en 11px o más, títulos balanceados y párrafos sin palabras huérfanas.",
+      "Do respetar \"reducir movimiento\": la flotación del logo, el carrusel del anuncio y los saltos se apagan."
+    ],
+    "donts": [
+      "Don't poner etiquetas pequeñas en mayúsculas encima de los títulos.",
+      "Don't usar numeración decorativa (01 / 02 / 03) ni contadores falsos.",
+      "Don't usar emoji ni caracteres (✦, +, →) en lugar de iconos.",
+      "Don't usar degradados con los colores de marca ni texto con degradado; los resplandores borrosos solo van en el fondo del hero.",
+      "Don't poner sombras suaves en tarjetas; la única sombra dura es la extrusión rosa al interactuar.",
+      "Don't usar KidDos en botones, formularios, precios o párrafos.",
+      "Don't inventar fotos, testimonios ni reseñas para llenar espacios."
+    ]
+  }
+}
