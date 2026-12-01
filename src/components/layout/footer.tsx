@@ -1,0 +1,112 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import type { Category, Settings } from "@/lib/types";
+import { waLink } from "@/lib/whatsapp";
+import { NewsletterForm } from "../newsletter-form";
+
+export function Footer({ settings, categories }: { settings: Settings; categories: Category[] }) {
+  const year = new Date().getFullYear();
+  const cols = [
+    {
+      title: "Tienda",
+      links: [
+        { href: "/tienda", label: "Todos los productos" },
+        ...categories.map((c) => ({ href: `/tienda?categoria=${c.slug}`, label: c.name })),
+      ],
+    },
+    {
+      title: "Info",
+      links: [
+        { href: "/preguntas-frecuentes", label: "Preguntas frecuentes" },
+        { href: "/blog", label: "Blog" },
+        { href: "/contacto", label: "Contacto" },
+      ],
+    },
+    {
+      title: "Conecta",
+      links: [
+        { href: settings.instagram, label: "Instagram", external: true },
+        { href: settings.tiktok, label: "TikTok", external: true },
+        { href: waLink(settings.whatsapp), label: "WhatsApp", external: true },
+      ],
+    },
+  ];
+
+  return (
+    <footer className="mt-24">
+      {/* Comunidad */}
+      <section className="container-plaza">
+        <div className="grid items-center gap-6 rounded-3xl border border-line bg-ink-2 p-6 md:grid-cols-[1.2fr_1fr_1.3fr] md:p-10">
+          <h2 className="font-display text-4xl leading-none md:text-5xl">
+            Únete a la <span className="text-pink">comunidad</span> PLAZA
+          </h2>
+          <p className="text-xs leading-relaxed font-semibold tracking-[0.15em] text-muted uppercase">
+            Lanzamientos, piezas únicas y talleres primero para ti.
+          </p>
+          <NewsletterForm />
+        </div>
+      </section>
+
+      <div className="container-plaza mt-16 grid gap-12 border-t border-line pt-12 pb-8 lg:grid-cols-[1fr_2fr_1.2fr]">
+        <div className="space-y-4">
+          <Image src="/brand/wordmark.png" alt="PLAZA" width={160} height={64} className="h-10 w-auto" />
+          <p className="max-w-xs text-sm text-muted">
+            Esencia artesanal desde {settings.location}. Envíos a toda Colombia.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          {cols.map((col) => (
+            <div key={col.title}>
+              <h3 className="eyebrow mb-4 !text-cream">{col.title}</h3>
+              <ul className="space-y-2.5">
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    {"external" in l ? (
+                      <a
+                        href={l.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-xs font-medium tracking-wider text-muted uppercase hover:text-yellow"
+                      >
+                        {l.label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={l.href}
+                        className="text-xs font-medium tracking-wider text-muted uppercase hover:text-yellow"
+                      >
+                        {l.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <a
+          href={waLink(settings.whatsapp, "¡Hola PLAZA! 🐊")}
+          target="_blank"
+          rel="noreferrer"
+          className="group grain relative flex min-h-40 flex-col justify-between overflow-hidden rounded-3xl bg-yellow p-6 text-ink"
+        >
+          <span className="text-xs font-bold tracking-[0.2em] uppercase">¿Una idea a medida?</span>
+          <span className="font-display text-4xl leading-none">Escríbenos por WhatsApp</span>
+          <ArrowUpRight className="absolute top-5 right-5 size-8 transition group-hover:rotate-45" />
+          <Image
+            src="/brand/croc.png"
+            alt=""
+            width={200}
+            height={118}
+            className="absolute -right-6 -bottom-4 w-36 opacity-25 brightness-0"
+          />
+        </a>
+      </div>
+      <div className="container-plaza flex flex-col gap-2 border-t border-line py-6 text-[10px] tracking-[0.2em] text-muted uppercase sm:flex-row sm:justify-between">
+        <span>© {year} PLAZA · Esencia artesanal</span>
+        <span>Hecho a mano en {settings.location}</span>
+      </div>
+    </footer>
+  );
+}
