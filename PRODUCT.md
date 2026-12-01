@@ -35,7 +35,8 @@ Una sola marca que explora muchas técnicas artesanales. PLAZA no es "la tienda 
 - **Pedido:** carrito → formulario (nombre, celular, ciudad, dirección, notas) → pedido registrado con código `PLZ-0001` → WhatsApp con el resumen.
 - **Pagos (confirmados):** Nequi, transferencia bancaria y efectivo / contraentrega. No hay pago en línea.
 - **Contacto:** WhatsApp +57 304 448 4215 · Instagram y TikTok @somos.plaza.
-- **Productos hechos a pedido** (sobre todo tufting): sin stock fijo; tardan más.
+- **Productos hechos a pedido** (sobre todo tufting): sin stock fijo.
+- **Tiempos de elaboración:** varían mucho según la técnica y el producto, así que **no se publican en el sitio**; se confirman por WhatsApp en cada pedido.
 - **Idioma:** solo español (Colombia), precios en COP sin decimales.
 
 ## Capabilities and Constraints

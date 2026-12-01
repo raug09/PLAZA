@@ -116,7 +116,7 @@ export const seed: Database = {
       title: "¿Qué es el tufting y por qué nos enamoró?",
       excerpt: "Una pistola, un bastidor y mucha lana. Así nacen los tapetes de PLAZA.",
       content:
-        "El tufting es una técnica textil en la que se insertan hilos de lana sobre una tela tensada usando una pistola especial. El resultado es una superficie suave y llena de textura.\n\nEn PLAZA empezamos con piezas pequeñas: posavasos y espejos. Hoy hacemos tapetes por encargo con tus diseños.\n\nCada pieza toma entre uno y tres días: dibujo, tufting, recorte, pegado de la base y acabados.",
+        "El tufting es una técnica textil en la que se insertan hilos de lana sobre una tela tensada usando una pistola especial. El resultado es una superficie suave y llena de textura.\n\nEn PLAZA empezamos con piezas pequeñas: posavasos y espejos. Hoy hacemos tapetes por encargo con tus diseños.\n\nCada pieza pasa por varias etapas: dibujo, tufting, recorte, pegado de la base y acabados.",
       published: true,
       createdAt: now,
     },
@@ -154,17 +154,11 @@ export const seed: Database = {
       order: 3,
     },
     {
-      id: "faq-4",
-      question: "¿Cuánto tarda un producto hecho a pedido?",
-      answer:
-        "Las piezas de tufting hechas a pedido tardan entre 5 y 10 días hábiles, más el tiempo de envío.",
-      order: 4,
-    },
-    {
       id: "faq-5",
       question: "¿Puedo pedir un diseño personalizado?",
-      answer: "¡Claro! Escríbenos por WhatsApp o desde la página de contacto con tu idea y te cotizamos.",
-      order: 5,
+      answer:
+        "¡Claro! Escríbenos por WhatsApp con tu idea (puedes enviarnos fotos de referencia) y te cotizamos. Como cada técnica es distinta, ahí mismo te confirmamos el tiempo de elaboración.",
+      order: 4,
     },
   ],
   messages: [],
