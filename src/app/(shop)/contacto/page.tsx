@@ -13,7 +13,7 @@ export default async function ContactPage() {
   const s = await getSettings();
   const cards = [
     { icon: MessageCircle, label: "WhatsApp", value: "Escríbenos", href: waLink(s.whatsapp, "¡Hola PLAZA! 🐊"), color: "bg-yellow text-ink" },
-    { icon: AtSign, label: "Instagram", value: "Síguenos", href: s.instagram, color: "bg-pink text-ink" },
+    { icon: AtSign, label: "Instagram", value: "@somos.plaza", href: s.instagram, color: "bg-pink text-ink" },
     { icon: MapPin, label: "Taller", value: s.location, color: "bg-violet text-white" },
   ];
   return (

@@ -9,9 +9,9 @@ const now = "2026-12-01T12:00:00.000Z";
 export const seed: Database = {
   orderSeq: 0,
   settings: {
-    whatsapp: "573000000000",
-    instagram: "https://instagram.com/",
-    tiktok: "https://tiktok.com/",
+    whatsapp: "573044484215",
+    instagram: "https://www.instagram.com/somos.plaza",
+    tiktok: "https://www.tiktok.com/@somos.plaza",
     email: "hola@plaza.co",
     location: "Guarne, Antioquia",
     heroTitle: "Hecho a mano. Hecho con alma.",
