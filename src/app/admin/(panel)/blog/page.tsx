@@ -23,7 +23,7 @@ export default async function BlogAdmin() {
                   <p className="truncate text-xs text-muted">{p.excerpt}</p>
                 </div>
                 <span className="hidden text-xs text-muted sm:block">{formatDate(p.createdAt)}</span>
-                <span className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase ${p.published ? "bg-cyan text-ink" : "bg-line text-muted"}`}>
+                <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase ${p.published ? "bg-cyan text-ink" : "bg-line text-muted"}`}>
                   {p.published ? "Publicada" : "Borrador"}
                 </span>
               </Link>

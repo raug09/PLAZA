@@ -22,7 +22,7 @@ export default async function CollectionsPage() {
       </p>
 
       <div className="mt-12 space-y-6">
-        {categories.map((c, i) => {
+        {categories.map((c) => {
           const items = products.filter((p) => p.categoryId === c.id);
           return (
             <section
@@ -31,7 +31,7 @@ export default async function CollectionsPage() {
             >
               <Link
                 href={`/tienda?categoria=${c.slug}`}
-                className={`group grain relative flex min-h-72 flex-col justify-between overflow-hidden p-8 ${accentBg[c.accent]} ${onAccent[c.accent]}`}
+                className={`group grain relative flex min-h-72 flex-col justify-end overflow-hidden p-8 ${accentBg[c.accent]} ${onAccent[c.accent]}`}
               >
                 {c.image ? (
                   <ProductImage src={c.image} alt="" />
@@ -44,7 +44,6 @@ export default async function CollectionsPage() {
                     className="absolute right-6 bottom-6 w-1/2 -rotate-12 opacity-70 brightness-0 transition group-hover:rotate-0"
                   />
                 )}
-                <span className="relative font-display text-3xl">{String(i + 1).padStart(2, "0")}</span>
                 <div className="relative">
                   <h2 className="font-display text-6xl leading-none uppercase">{c.name}</h2>
                   <p className="mt-2 text-xs font-bold tracking-[0.2em] uppercase">{items.length} piezas</p>

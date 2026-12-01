@@ -8,10 +8,12 @@ export function ProductGallery({
   images,
   name,
   accent,
+  badge,
 }: {
   images: string[];
   name: string;
   accent?: Accent;
+  badge?: string;
 }) {
   const [current, setCurrent] = useState(0);
   return (
@@ -24,6 +26,11 @@ export function ProductGallery({
           priority
           sizes="(min-width: 1024px) 55vw, 100vw"
         />
+        {badge && (
+          <span className="absolute top-4 left-4 rounded-full bg-ink/85 px-3 py-1.5 text-xs font-bold tracking-widest text-yellow uppercase backdrop-blur">
+            {badge}
+          </span>
+        )}
       </div>
       {images.length > 1 && (
         <div className="flex gap-3">

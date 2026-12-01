@@ -44,3 +44,6 @@ next-env.d.ts
 /data/
 
 !.env.example
+
+# binario del motor de Impeccable (se descarga al usarlo)
+/.claude/skills/impeccable/scripts/bin/

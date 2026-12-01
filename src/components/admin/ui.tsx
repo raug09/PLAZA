@@ -45,7 +45,7 @@ const STATUS_STYLE: Record<OrderStatus, string> = {
 
 export function StatusPill({ status }: { status: OrderStatus }) {
   return (
-    <span className={`inline-block rounded-full px-2.5 py-1 text-[10px] font-bold tracking-wider uppercase ${STATUS_STYLE[status]}`}>
+    <span className={`inline-block rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase ${STATUS_STYLE[status]}`}>
       {STATUS_LABEL[status]}
     </span>
   );

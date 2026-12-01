@@ -63,7 +63,7 @@ export default async function Dashboard() {
           <p className="text-xs font-bold tracking-[0.2em] text-white/70 uppercase">
             {now.toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long" })}
           </p>
-          <h1 className="mt-3 font-display text-5xl leading-none md:text-6xl">{greeting} 🐊</h1>
+          <h1 className="mt-3 font-display text-5xl leading-none md:text-6xl">{greeting}</h1>
           <p className="mt-4 max-w-sm text-sm text-white/85">
             Este mes llevas <strong>{monthOrders.length} pedidos</strong>
             {newOrders.length > 0 && (

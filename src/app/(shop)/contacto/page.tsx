@@ -29,7 +29,7 @@ export default async function ContactPage() {
               <>
                 <Icon className="size-7" />
                 <div>
-                  <p className="text-[10px] font-bold tracking-[0.2em] uppercase opacity-70">{label}</p>
+                  <p className="text-xs font-bold tracking-[0.2em] uppercase">{label}</p>
                   <p className="font-display text-3xl">{value}</p>
                 </div>
               </>

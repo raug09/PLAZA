@@ -55,7 +55,7 @@ export function AdminNav({ badges }: { badges: Record<"pedidos" | "mensajes", nu
                     <Icon className="size-4" />
                     {item.label}
                     {count > 0 && (
-                      <span className="ml-auto grid min-w-5 place-items-center rounded-full bg-yellow px-1.5 text-[10px] font-bold text-ink">
+                      <span className="ml-auto grid min-w-5 place-items-center rounded-full bg-yellow px-1.5 text-[11px] font-bold text-ink">
                         {count}
                       </span>
                     )}

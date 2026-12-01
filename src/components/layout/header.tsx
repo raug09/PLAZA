@@ -81,7 +81,7 @@ export function Header() {
           >
             <ShoppingBag className="size-4" />
             <span className="hidden sm:inline">Carrito</span>
-            <span className="grid min-w-5 place-items-center rounded-full bg-pink px-1.5 text-[10px] font-bold text-ink">
+            <span className="grid min-w-5 place-items-center rounded-full bg-pink px-1.5 text-[11px] font-bold text-ink">
               {ready ? count : 0}
             </span>
           </button>

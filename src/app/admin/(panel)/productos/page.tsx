@@ -50,7 +50,7 @@ export default async function ProductsAdmin({ searchParams }: PageProps<"/admin/
                 <Link href={`/admin/productos/${p.id}`} className="relative block aspect-[4/3]">
                   <ProductImage src={p.images[0]} alt={p.name} accent={c?.accent} sizes="300px" />
                   {!p.published && (
-                    <span className="absolute top-3 left-3 rounded-full bg-ink px-3 py-1 text-[10px] font-bold uppercase">Oculto</span>
+                    <span className="absolute top-3 left-3 rounded-full bg-ink px-3 py-1 text-[11px] font-bold uppercase">Oculto</span>
                   )}
                 </Link>
                 <div className="flex items-start justify-between gap-2 p-4">

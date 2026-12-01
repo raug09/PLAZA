@@ -62,6 +62,43 @@ body {
   color: var(--color-ink);
 }
 
+/* Superficies del navegador con la paleta de la marca */
+html {
+  accent-color: var(--color-violet);
+  caret-color: var(--color-yellow);
+  scrollbar-color: var(--color-line) var(--color-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+}
+a {
+  text-underline-offset: 0.2em;
+}
+
+/* Títulos parejos y párrafos sin palabras huérfanas */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @utility container-plaza {
   width: 100%;
   max-width: 88rem;

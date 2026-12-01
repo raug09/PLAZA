@@ -103,7 +103,7 @@ export function Footer({ settings, categories }: { settings: Settings; categorie
           />
         </a>
       </div>
-      <div className="container-plaza flex flex-col gap-2 border-t border-line py-6 text-[10px] tracking-[0.2em] text-muted uppercase sm:flex-row sm:justify-between">
+      <div className="container-plaza flex flex-col gap-2 border-t border-line py-6 text-[11px] tracking-[0.2em] text-muted uppercase sm:flex-row sm:justify-between">
         <span>© {year} PLAZA · Esencia artesanal</span>
         <span>Hecho a mano en {settings.location}</span>
       </div>

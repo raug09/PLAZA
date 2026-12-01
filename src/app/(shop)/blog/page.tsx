@@ -40,9 +40,9 @@ export default async function BlogPage() {
                 />
               </div>
               <div className="p-6">
-                <p className="eyebrow">{formatDate(post.createdAt)}</p>
-                <h2 className="mt-3 text-xl font-bold group-hover:text-pink">{post.title}</h2>
-                <p className="mt-2 text-sm text-muted">{post.excerpt}</p>
+                <h2 className="font-display text-3xl leading-none group-hover:text-pink">{post.title}</h2>
+                <p className="mt-3 text-sm text-cream/80">{post.excerpt}</p>
+                <p className="mt-3 text-xs text-muted">{formatDate(post.createdAt)}</p>
                 <span className="mt-5 inline-flex items-center gap-1 text-xs font-bold tracking-[0.2em] uppercase">
                   Leer <ArrowUpRight className="size-4" />
                 </span>

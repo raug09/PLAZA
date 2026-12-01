@@ -115,7 +115,7 @@ export function ProductForm({
               <div key={img} className="group relative aspect-square overflow-hidden rounded-2xl border border-line">
                 <Image src={img} alt="" fill unoptimized className="object-cover" />
                 {i === 0 && (
-                  <span className="absolute top-2 left-2 rounded-full bg-yellow px-2 py-0.5 text-[9px] font-bold text-ink uppercase">
+                  <span className="absolute top-2 left-2 rounded-full bg-yellow px-2 py-0.5 text-[11px] font-bold text-ink uppercase">
                     Portada
                   </span>
                 )}
@@ -136,7 +136,7 @@ export function ProductForm({
               <div key={src} className="relative aspect-square overflow-hidden rounded-2xl border border-dashed border-cyan">
                 {/* eslint-disable-next-line @next/next/no-img-element -- vista previa local */}
                 <img src={src} alt="" className="size-full object-cover" />
-                <span className="absolute top-2 left-2 rounded-full bg-cyan px-2 py-0.5 text-[9px] font-bold text-ink uppercase">Nueva</span>
+                <span className="absolute top-2 left-2 rounded-full bg-cyan px-2 py-0.5 text-[11px] font-bold text-ink uppercase">Nueva</span>
               </div>
             ))}
             <label className="grid aspect-square cursor-pointer place-items-center rounded-2xl border border-dashed border-line text-muted transition hover:border-cream hover:text-cream">

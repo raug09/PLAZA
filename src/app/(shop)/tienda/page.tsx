@@ -49,11 +49,15 @@ export default async function ShopPage({ searchParams }: PageProps<"/tienda">) {
     <div className="container-plaza pt-10">
       <header className="flex flex-col gap-8 border-b border-line pb-10 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p className="eyebrow mb-3">{products.length} piezas</p>
           <h1 className="font-display text-7xl leading-none uppercase md:text-8xl">
             {active ? active.name : "Tienda"}
           </h1>
-          {active && <p className="mt-4 max-w-md text-sm text-muted">{active.description}</p>}
+          <p className="mt-4 max-w-md text-sm text-muted">
+            {active ? `${active.description} ` : ""}
+            <span className="text-cream">
+              {products.length} {products.length === 1 ? "pieza" : "piezas"}
+            </span>
+          </p>
         </div>
         <form action="/tienda" className="flex w-full max-w-sm items-center gap-2 rounded-full border border-line bg-ink-2 py-1.5 pr-1.5 pl-5 focus-within:border-violet">
           {categoria && <input type="hidden" name="categoria" value={categoria} />}
@@ -114,6 +118,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/tienda">) {
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
+          <h2 className="sr-only">Productos</h2>
           {products.map((p, i) => (
             <ProductCard key={p.id} product={p} category={catById.get(p.categoryId)} priority={i < 4} />
           ))}

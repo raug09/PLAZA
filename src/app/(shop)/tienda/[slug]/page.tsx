@@ -40,20 +40,15 @@ export default async function ProductPage({ params }: PageProps<"/tienda/[slug]"
     <div className="container-plaza pt-6">
       <Link
         href={category ? `/tienda?categoria=${category.slug}` : "/tienda"}
-        className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-muted uppercase hover:text-cream"
+        className="inline-flex items-center gap-2 text-sm text-muted hover:text-cream"
       >
-        <ArrowLeft className="size-4" /> {category?.name ?? "Tienda"}
+        <ArrowLeft className="size-4" /> Volver a {category?.name.toLowerCase() ?? "la tienda"}
       </Link>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
-        <ProductGallery images={product.images} name={product.name} accent={category?.accent} />
+        <ProductGallery images={product.images} name={product.name} accent={category?.accent} badge={product.badge} />
 
         <div className="lg:sticky lg:top-28 lg:self-start">
-          {product.badge && (
-            <span className="mb-4 inline-block rounded-full bg-violet px-3 py-1 text-[10px] font-bold tracking-widest uppercase">
-              {product.badge}
-            </span>
-          )}
           <h1 className="font-display text-6xl leading-[0.9] uppercase md:text-7xl">{product.name}</h1>
           <p className="mt-5 text-3xl font-bold text-yellow">
             {formatPrice(product.price)}

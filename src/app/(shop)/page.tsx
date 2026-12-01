@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Gem, Hand, MessageCircle, Truck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Gem, Hand, MessageCircle, Plus, Truck } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import { ProductImage } from "@/components/product-image";
 import { accentBg, formatDate, onAccent } from "@/lib/format";
@@ -44,9 +44,6 @@ export default async function HomePage() {
 
         <div className="container-plaza relative grid min-h-[calc(100svh-6rem)] items-center gap-10 py-12 lg:grid-cols-[1.1fr_1fr]">
           <div className="relative z-10">
-            <p className="eyebrow mb-6 flex items-center gap-3">
-              <span className="h-px w-10 bg-yellow" /> Esencia artesanal · {settings.location}
-            </p>
             <h1 className="font-display text-[clamp(3.5rem,9vw,8.5rem)] leading-[0.85] uppercase">
               {first}
               {rest.length > 0 && "."}
@@ -86,13 +83,10 @@ export default async function HomePage() {
               className="absolute top-0 right-0 hidden w-44 rounded-3xl border border-line bg-ink/70 p-5 backdrop-blur-md transition hover:border-yellow sm:block"
             >
               <p className="font-display text-3xl text-yellow">Nuevo</p>
-              <p className="mt-2 text-[10px] leading-relaxed font-semibold tracking-[0.2em] uppercase">
+              <p className="mt-2 text-[11px] leading-relaxed font-semibold tracking-[0.2em] uppercase">
                 Piezas recién salidas del taller
               </p>
               <ArrowUpRight className="mt-3 size-4" />
-              <div className="mt-4 flex items-center gap-2 text-[10px] font-bold tabular-nums">
-                01 <span className="h-px flex-1 bg-line" /> {String(products.length).padStart(2, "0")}
-              </div>
             </Link>
           </div>
         </div>
@@ -112,9 +106,7 @@ export default async function HomePage() {
                 </span>
               </div>
               {i < FEATURES.length - 1 && (
-                <span className="hidden font-display text-3xl text-violet lg:block" aria-hidden>
-                  +
-                </span>
+                <Plus className="hidden size-6 text-violet lg:block" strokeWidth={1.4} aria-hidden />
               )}
             </li>
           ))}
@@ -139,13 +131,6 @@ export default async function HomePage() {
             >
               Ver colecciones <ArrowUpRight className="size-4" />
             </Link>
-            <p className="mt-8 flex gap-4 font-display text-2xl text-muted">
-              {categories.map((c, i) => (
-                <span key={c.id} className={i === 0 ? "text-yellow" : ""}>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-              ))}
-            </p>
           </div>
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
@@ -180,10 +165,7 @@ export default async function HomePage() {
       {/* PRODUCTOS DESTACADOS */}
       <section className="container-plaza mt-28">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="eyebrow mb-3">Selección PLAZA</p>
-            <h2 className="font-display text-6xl leading-none uppercase">Favoritos</h2>
-          </div>
+          <h2 className="font-display text-6xl leading-none uppercase">Favoritos</h2>
           <Link href="/tienda" className="btn-ghost">
             Ver todo <ArrowRight className="size-4" />
           </Link>
@@ -199,17 +181,15 @@ export default async function HomePage() {
       <section className="container-plaza mt-28">
         <div className="grid overflow-hidden rounded-3xl border border-line bg-ink-2 lg:grid-cols-[1fr_1.3fr]">
           <div className="grain relative min-h-72 overflow-hidden bg-yellow">
-            <span className="absolute top-6 left-6 font-display text-6xl text-ink/80" aria-hidden>
-              +
-            </span>
+            <Plus className="absolute top-6 left-6 size-10 text-ink/80" strokeWidth={1.5} aria-hidden />
             <Image
               src="/brand/croc.png"
               alt=""
               width={800}
               height={474}
-              className="absolute top-1/2 left-1/2 w-[80%] -translate-x-1/2 -translate-y-1/2 -rotate-6 brightness-0"
+              className="absolute top-[45%] left-1/2 w-[62%] -translate-x-1/2 -translate-y-1/2 -rotate-6 brightness-0 sm:w-[72%] lg:top-1/2"
             />
-            <p className="absolute bottom-6 left-6 text-[9px] leading-relaxed font-bold tracking-[0.2em] text-ink uppercase">
+            <p className="absolute bottom-6 left-6 text-[11px] leading-relaxed font-bold tracking-[0.2em] text-ink uppercase">
               Hecho en Guarne
               <br />
               para toda Colombia
@@ -269,10 +249,10 @@ export default async function HomePage() {
                 href={`/blog/${post.slug}`}
                 className="group flex flex-col justify-between gap-10 rounded-3xl border border-line bg-ink-2 p-8 transition hover:border-pink"
               >
-                <p className="eyebrow">{formatDate(post.createdAt)}</p>
+                <h3 className="font-display text-4xl leading-none group-hover:text-pink">{post.title}</h3>
                 <div>
-                  <h3 className="text-2xl font-bold group-hover:text-pink">{post.title}</h3>
-                  <p className="mt-3 text-sm text-muted">{post.excerpt}</p>
+                  <p className="text-sm text-cream/80">{post.excerpt}</p>
+                  <p className="mt-3 text-xs text-muted">{formatDate(post.createdAt)}</p>
                 </div>
               </Link>
             ))}

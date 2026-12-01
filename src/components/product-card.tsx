@@ -31,14 +31,14 @@ export function ProductCard({
         />
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
           {product.badge ? (
-            <span className="rounded-full bg-ink/85 px-3 py-1 text-[10px] font-bold tracking-widest text-yellow uppercase backdrop-blur">
+            <span className="rounded-full bg-ink/85 px-3 py-1 text-[11px] font-bold tracking-widest text-yellow uppercase backdrop-blur">
               {product.badge}
             </span>
           ) : (
             <span />
           )}
           {soldOut && (
-            <span className="rounded-full bg-pink px-3 py-1 text-[10px] font-bold tracking-widest text-ink uppercase">
+            <span className="rounded-full bg-pink px-3 py-1 text-[11px] font-bold tracking-widest text-ink uppercase">
               Agotado
             </span>
           )}
@@ -47,15 +47,15 @@ export function ProductCard({
           <ArrowUpRight className="size-4" />
         </span>
       </Link>
-      <div className="flex flex-1 items-end justify-between gap-3 p-4">
+      <div className="flex flex-1 items-end justify-between gap-2 p-3 sm:gap-3 sm:p-4">
         <div className="min-w-0">
-          {category && <p className="eyebrow mb-1 !text-[10px]">{category.name}</p>}
-          <h3 className="truncate text-base font-bold uppercase">
+          <h3 className="line-clamp-2 text-[13px] leading-tight font-bold break-words uppercase sm:text-base">
             <Link href={`/tienda/${product.slug}`} className="hover:text-yellow">
               {product.name}
             </Link>
           </h3>
-          <p className="mt-1 text-sm font-semibold text-muted">
+          {category && <p className="mt-1 text-xs text-muted">{category.name}</p>}
+          <p className="mt-1 text-sm font-semibold tabular-nums">
             {formatPrice(product.price)}
             {product.compareAtPrice && product.compareAtPrice > product.price && (
               <s className="ml-2 text-xs opacity-60">{formatPrice(product.compareAtPrice)}</s>
