@@ -47,3 +47,6 @@ next-env.d.ts
 
 # binario del motor de Impeccable (se descarga al usarlo)
 /.claude/skills/impeccable/scripts/bin/
+
+# área de trabajo de taste-skill (historial de repartos, perfiles de Chrome)
+.taste-skill/
