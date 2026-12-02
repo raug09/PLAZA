@@ -39,7 +39,7 @@ export default async function HomePage() {
         </div>
         <span
           aria-hidden
-          className="text-outline pointer-events-none absolute top-1/2 -right-8 hidden -translate-y-1/2 font-display text-[min(22rem,28svh)] leading-none select-none lg:block [writing-mode:vertical-rl]"
+          className="text-outline pointer-events-none absolute top-1/2 right-2 hidden -translate-y-1/2 font-display text-[min(22rem,28svh)] leading-none select-none lg:block [writing-mode:vertical-rl]"
         >
           PLAZA
         </span>

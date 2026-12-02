@@ -97,14 +97,14 @@ export function Footer({ settings, categories }: { settings: Settings; categorie
           className="group grain relative flex min-h-40 flex-col justify-between overflow-hidden rounded-3xl bg-yellow p-6 text-ink"
         >
           <span className="pr-10 font-display text-4xl leading-none">Pide tu personalizado</span>
-          <span className="relative max-w-[80%] text-sm">Cuéntanos tu idea por WhatsApp y envíanos fotos de referencia.</span>
+          <span className="relative max-w-[15rem] text-sm">Cuéntanos tu idea por WhatsApp y envíanos fotos de referencia.</span>
           <ArrowUpRight className="absolute top-5 right-5 size-8 transition group-hover:rotate-45" />
           <Image
             src="/brand/croc.png"
             alt=""
             width={200}
             height={118}
-            className="absolute -right-6 -bottom-4 w-36 opacity-25 brightness-0"
+            className="absolute -right-4 -bottom-3 w-24 opacity-25 brightness-0"
           />
         </a>
         </HideOn>

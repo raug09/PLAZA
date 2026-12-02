@@ -50,3 +50,13 @@ export CHROME_PATH=/tmp/chrome-nosandbox
 ```
 
 En tu computador no hace falta: usa tu Chrome normal.
+
+## Registro de la primera revisión (2026-12-02)
+
+El verificador marcó 89 fallas y 45 avisos en el inicio. Después de leer cada una:
+
+- **Corregidas (6):** enlace "Saltar al contenido" para teclado, insignias de producto con fondo opaco (contraste), datos para compartir en redes (imagen 1200×630, `theme-color`, tarjeta de Twitter), cocodrilo del pie ya no se encima con el texto, estado de la suscripción para lectores de pantalla y la palabra PLAZA del fondo ya no se corta en el borde.
+- **Falsos positivos:** "VER TODO" tomado como texto de relleno (`TODO` en inglés), el resplandor decorativo del hero que "se sale de su panel" y el carrito cerrado, que está fuera de pantalla a propósito (inerte).
+- **De estilo, descartadas:** márgenes laterales "de 64 a 120 px" (PLAZA usa 48 px a cada lado, iguales), inclinación, barra de anuncio, una sección por pantalla, repetición del cocodrilo y todo lo que pide quitar el violeta o el fondo oscuro.
+- **Aceptadas como avisos:** enlaces del pie con 32 px de alto (cumplen el mínimo de 24 px de WCAG 2.2; las tarjetas de producto tienen además la foto como objetivo grande).
+

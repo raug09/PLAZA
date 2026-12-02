@@ -32,7 +32,7 @@ export function ProductCard({
         />
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
           {product.badge ? (
-            <span className="rounded-full bg-ink/85 px-3 py-1 text-[11px] font-bold tracking-widest text-yellow uppercase backdrop-blur">
+            <span className="rounded-full bg-ink px-3 py-1 text-[11px] font-bold tracking-widest text-yellow uppercase">
               {product.badge}
             </span>
           ) : (

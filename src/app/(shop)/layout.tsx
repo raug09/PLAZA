@@ -23,8 +23,13 @@ export default async function ShopLayout({ children }: LayoutProps<"/">) {
           </div>
         </div>
       )}
+      <a href="#contenido" className="skip-link">
+        Saltar al contenido
+      </a>
       <Header />
-      <main className="flex-1">{children}</main>
+      <main id="contenido" tabIndex={-1} className="flex-1 focus:outline-none">
+        {children}
+      </main>
       <Footer settings={settings} categories={categories} />
       <CartDrawer />
       <HideOn routes="focused">

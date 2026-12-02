@@ -51,6 +51,9 @@ export function NewsletterForm() {
           . Puedo darme de baja cuando quiera.
         </span>
       </label>
+      <p role="status" className="sr-only">
+        {pending ? "Enviando tu suscripción…" : ""}
+      </p>
       {state && !state.ok && (
         <p role="alert" className="px-1 text-xs text-pink">
           {state.message}

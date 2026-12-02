@@ -28,7 +28,7 @@ export function ProductGallery({
           sizes="(min-width: 1024px) 55vw, 100vw"
         />
         {badge && (
-          <span className="absolute top-4 left-4 rounded-full bg-ink/85 px-3 py-1.5 text-xs font-bold tracking-widest text-yellow uppercase backdrop-blur">
+          <span className="absolute top-4 left-4 rounded-full bg-ink px-3 py-1.5 text-xs font-bold tracking-widest text-yellow uppercase">
             {badge}
           </span>
         )}

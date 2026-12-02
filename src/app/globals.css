@@ -116,6 +116,26 @@ dd {
 }
 
 /* Cifras grandes: Montserrat, porque en KidDos el "1" se confunde con la "l". */
+/* Enlace para saltar al contenido: aparece al enfocarlo con el teclado */
+@utility skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 9999px;
+  background: var(--color-yellow);
+  color: var(--color-ink);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
 @utility numeral {
   font-family: var(--font-sans);
   font-weight: 800;
